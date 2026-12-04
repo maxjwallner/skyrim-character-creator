@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicles of Skyrim — Graphic Novel Character Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RUGGED NORDIC WOOD, STONE, IRON & PARCHMENT SYSTEM
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-body: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+
+      --bg-void: #110e0b;
+      --wood-dark: #22160e;
+      --wood-mid: #362316;
+      --wood-trim: #5e3e26;
+      --stone-dark: #1c1d20;
+      --stone-mid: #282a2e;
+      --stone-border: #4a4d55;
+      --iron-dark: #141518;
+      --iron-highlight: #9aa1ad;
+      --gold-bright: #e2b453;
+      --gold-dim: #a87b2b;
+      --parchment-light: #f5ebd4;
+      --parchment-base: #e7d7b4;
+      --parchment-edge: #c9b284;
+      --ink-primary: #1c150e;
+      --ink-secondary: #4a3926;
+      --crimson-wax: #7d1d1d;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(204, 134, 52, 0.16) 0%, rgba(17, 14, 11, 0.96) 68%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0px, rgba(0, 0, 0, 0.25) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(0deg, rgba(44, 31, 21, 0.24) 0px, rgba(24, 18, 13, 0.24) 48px, rgba(15, 11, 8, 0.32) 96px);
+      color: #eee5d4;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+    }
+
+    /* Weathered Nordic Timber / Wood */
+    .nordic-wood {
+      background-color: var(--wood-dark);
+      background-image:
+        linear-gradient(180deg, rgba(255, 204, 136, 0.09) 0%, rgba(0, 0, 0, 0.52) 100%),
+        repeating-linear-gradient(2deg, rgba(10, 6, 3, 0.4) 0px, rgba(10, 6, 3, 0.4) 2px, transparent 2px, transparent 10px),
+        repeating-linear-gradient(-1deg, rgba(78, 52, 32, 0.28) 0px, rgba(78, 52, 32, 0.28) 7px, transparent 7px, transparent 22px);
+      border-bottom: 3px solid var(--wood-trim);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(226, 180, 83, 0.22);
+    }
+
+    /* Carved Nordic Slate Stone Frame */
+    .carved-stone {
+      background-color: var(--stone-dark);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.045) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(0, 0, 0, 0.48) 0%, transparent 52%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 3px, rgba(0, 0, 0, 0.16) 3px, rgba(0, 0, 0, 0.16) 8px);
+      border: 3px solid var(--stone-border);
+      border-radius: 14px;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.08),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.8),
+        0 14px 32px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    /* Weathered Parchment Sheet */
+    .weathered-parchment {
+      background-color: var(--parchment-base);
+      background-image:
+        radial-gradient(ellipse at top left, rgba(255, 252, 242, 0.78), transparent 58%),
+        radial-gradient(ellipse at bottom right, rgba(168, 132, 78, 0.45), transparent 68%),
+        linear-gradient(180deg, rgba(255, 248, 232, 0.35) 0%, rgba(196, 170, 122, 0.35) 100%);
+      color: var(--ink-primary);
+      border: 4px solid #3c2919;
+      outline: 2px solid #585c66;
+      border-radius: 12px;
+      box-shadow:
+        inset 0 0 34px rgba(105, 78, 42, 0.42),
+        0 14px 34px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    /* Hammered Iron Corner Rivets (Top + Bottom) */
+    .riveted::before,
+    .riveted::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b2b9c4, #1e2024 78%);
+      border: 1px solid #0b0c0e;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .riveted::before { left: 10px; }
+    .riveted::after { right: 10px; }
+
+    /* =====================================================================
+       HEADER & QUICK ACTIONS BAR
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.7rem 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .crest-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2d2f36, #141518);
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.92);
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d8ccb8;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #121316;
+      padding: 0.3rem;
+      border-radius: 11px;
+      border: 2px solid #4a4d56;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #dfd4c0;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.16s ease;
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--gold-bright);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-tab-btn.active {
+      background: linear-gradient(180deg, #e7bc5e 0%, #b58224 100%);
+      color: #16110a;
+      border-color: #f9e19f;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .cast-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #191a1d;
+      color: var(--gold-bright);
+      border: 1px solid rgba(226, 180, 83, 0.5);
+    }
+
+    .quick-cast-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .main-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    /* =====================================================================
+       STONE OUTER FRAME + PARCHMENT CHARACTER SHEET
+       ===================================================================== */
+    .forge-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 0.94fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1050px) {
+      .forge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stone-sheet-frame {
+      padding: 0.85rem;
+    }
+
+    .parchment-sheet {
+      padding: 1.55rem;
+    }
+
+    .wood-banner {
+      padding: 0.85rem 1.1rem;
+      border-radius: 9px;
+      border: 2px solid var(--wood-trim);
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    .parchment-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6e471b;
+      display: block;
+    }
+
+    .sheet-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #f7efe0;
+    }
+
+    .section-block {
+      margin-bottom: 1.55rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px dashed rgba(82, 58, 32, 0.34);
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-heading {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3d250d;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* =====================================================================
+       INPUTS, SELECTS & TEXTAREAS
+       ===================================================================== */
+    .field-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #362718;
+      margin-bottom: 0.35rem;
+    }
+
+    .parchment-input,
+    .parchment-select,
+    .parchment-textarea {
+      width: 100%;
+      background-color: rgba(255, 252, 245, 0.88);
+      border: 1.5px solid #6e5436;
+      border-radius: 8px;
+      padding: 0.58rem 0.78rem;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #1b150e;
+      box-shadow: inset 0 1px 3px rgba(56, 40, 22, 0.14);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .parchment-input:focus,
+    .parchment-select:focus,
+    .parchment-textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #9e731e;
+      box-shadow: 0 0 0 3px rgba(212, 165, 62, 0.32);
+    }
+
+    .parchment-textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.42;
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 540px) {
+      .input-with-btn {
+        flex-direction: column;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       RACE & ARCHETYPE CARDS + VISUAL FEATURE CHIPS
+       ===================================================================== */
+    .race-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 780px) {
+      .race-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .choice-card {
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 250, 240, 0.74);
+      border: 1.5px solid #7d6344;
+      border-radius: 9px;
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #211910;
+    }
+
+    .choice-card:hover {
+      background: #fffdf7;
+      border-color: #9c7224;
+      transform: translateY(-1px);
+    }
+
+    .choice-card.selected {
+      background: linear-gradient(145deg, #2b2218 0%, #191510 100%);
+      color: #f6eedc;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .choice-card-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .choice-card.selected .choice-card-title {
+      color: var(--gold-bright);
+    }
+
+    .choice-card-sub {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .lore-callout {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(74, 52, 28, 0.11);
+      border-left: 4px solid #7a5226;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: #261b10;
+    }
+
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 640px) {
+      .archetype-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .feature-chip {
+      appearance: none;
+      background: rgba(58, 41, 23, 0.12);
+      border: 1px solid rgba(74, 52, 28, 0.4);
+      border-radius: 999px;
+      padding: 0.24rem 0.68rem;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #2b1d0f;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .feature-chip:hover {
+      background: #2b2218;
+      color: var(--gold-bright);
+      border-color: var(--gold-dim);
+    }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn {
+      appearance: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.88rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.68rem;
+      font-size: 0.69rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn-iron {
+      background: linear-gradient(180deg, #393c44 0%, #1f2126 100%);
+      color: #f2eadb;
+      border: 1.5px solid #666b78;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+    .btn-iron:hover:not(:disabled) {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #edc164 0%, #b58225 100%);
+      color: #171108;
+      border: 1.5px solid #fae2a0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(180deg, #982626 0%, #631515 100%);
+      color: #fff5e6;
+      border: 1.5px solid #d96e6e;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .btn-crimson:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .btn-parchment {
+      background: rgba(74, 52, 28, 0.14);
+      color: #2b1f12;
+      border: 1.5px solid rgba(74, 52, 28, 0.42);
+    }
+    .btn-parchment:hover:not(:disabled) {
+      background: rgba(74, 52, 28, 0.24);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       FULL-BODY PORTRAIT STUDIO (RIGHT COLUMN)
+       ===================================================================== */
+    .studio-sticky {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 1050px) {
+      .studio-sticky {
+        position: static;
+      }
+    }
+
+    .studio-card {
+      padding: 1.35rem;
+    }
+
+    .studio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .aspect-pill {
+      font-family: var(--font-display);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      background: #121316;
+      border: 1px solid #555963;
+      color: #dcd1bd;
+    }
+
+    .portrait-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 15;
+      max-height: 530px;
+      margin: 0 auto 1rem;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2d2822 0%, #13110f 85%);
+      border: 3px solid #4e3b24;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .portrait-placeholder {
+      text-align: center;
+      padding: 1.75rem;
+      max-width: 320px;
+      color: #cbbda6;
+    }
+
+    .portrait-overlay-loading {
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 14, 12, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .spinner-ring {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(226, 180, 83, 0.22);
+      border-top-color: var(--gold-bright);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 0.9rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .studio-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    /* =====================================================================
+       SIDE-BY-SIDE GRAPHIC NOVEL CAST GRID
+       ===================================================================== */
+    .cast-toolbar {
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .cast-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .cast-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cast-card-banner {
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--gold-dim);
+    }
+
+    .cast-portrait-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 13;
+      background: #161412;
+      border-bottom: 2px solid #4a3520;
+      overflow: hidden;
+    }
+
+    .cast-portrait-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 2.2rem 0.95rem 0.8rem;
+      background: linear-gradient(to top, rgba(12, 10, 8, 0.96) 0%, rgba(12, 10, 8, 0.72) 65%, transparent 100%);
+    }
+
+    .cast-card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .cast-meta-pill {
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(74, 52, 28, 0.12);
+      border: 1px solid rgba(74, 52, 28, 0.28);
+      padding: 0.3rem 0.58rem;
+      border-radius: 6px;
+      color: #362514;
+    }
+
+    .cast-quote {
+      background: rgba(125, 29, 29, 0.08);
+      border-left: 3.5px solid var(--crimson-wax);
+      padding: 0.45rem 0.7rem;
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+      font-weight: 700;
+      color: #4f1414;
+    }
+
+    .cast-card-footer {
+      padding: 0.7rem 1rem;
+      background: rgba(58, 41, 23, 0.12);
+      border-top: 1px solid rgba(74, 52, 28, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .empty-cast-box {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      max-width: 620px;
+      margin: 1rem auto;
+    }
+
+    /* =====================================================================
+       TOAST & CONFIRM MODAL
+       ===================================================================== */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      max-width: 390px;
+      padding: 0.85rem 1.15rem;
+      border-radius: 10px;
+      background: #1d1a16;
+      color: #f5eedc;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .weathered-parchment {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 2px solid #333333 !important;
+        outline: none !important;
+        break-inside: avoid;
+      }
+      .cast-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       TOP HEADER: NORDIC OAK TIMBER, NAVIGATION TABS & QUICK CAST ACTIONS
+       =================================================================== -->
+  <header class="nordic-wood app-header no-print">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="crest-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e2b453" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 7l3 5-3 4 8 6 8-6-3-4 3-5-8-5z" />
+            <path d="M12 2v20" />
+            <path d="M7 12h10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CHRONICLES OF SKYRIM</h1>
+          <div class="brand-subtitle">Graphic Novel Character Creator</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="nav-tabs" aria-label="Primary Views">
+          <button type="button" id="navForgeBtn" class="nav-tab-btn active">
+            <span>Character Forge</span>
+          </button>
+          <button type="button" id="navCastBtn" class="nav-tab-btn">
+            <span>Graphic Novel Cast</span>
+            <span id="castCountPill" class="cast-badge">0</span>
+          </button>
+        </nav>
+
+        <div class="quick-cast-bar" aria-label="Quick Cast Actions">
+          <button type="button" id="headerSampleCastBtn" class="btn btn-iron btn-sm" title="Load sample Skyrim cast">
+            Load Sample Cast
+          </button>
+          <button type="button" id="headerPrintCastBtn" class="btn btn-iron btn-sm" title="Print cast sheet">
+            Print Cast
+          </button>
+          <button type="button" id="headerExportJsonBtn" class="btn btn-iron btn-sm" title="Export cast as JSON">
+            Export JSON
+          </button>
+          <label class="btn btn-iron btn-sm" style="cursor:pointer;" title="Import cast from JSON">
+            Import JSON
+            <input type="file" id="headerImportJsonInput" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       MAIN WORKSPACE
+       =================================================================== -->
+  <main class="main-container">
+
+    <!-- =================================================================
+         VIEW 1: CHARACTER FORGE
+         ================================================================= -->
+    <section id="forgeView" class="forge-grid">
+
+      <!-- LEFT COLUMN: CARVED STONE FRAME + WEATHERED PARCHMENT SHEET -->
+      <div class="carved-stone riveted stone-sheet-frame">
+        <div class="weathered-parchment parchment-sheet">
+
+          <!-- Weathered Wood Header Banner -->
+          <div class="nordic-wood wood-banner">
+            <div>
+              <span class="section-eyebrow">Hero Dossier &amp; Story Sheet</span>
+              <h2 class="sheet-title" id="forgeModeHeading">Forge Main Character</h2>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" id="randomizeAllBtn" class="btn btn-gold btn-sm">
+                Randomize Hero
+              </button>
+              <button type="button" id="resetSheetBtn" class="btn btn-iron btn-sm">
+                New Sheet
+              </button>
+            </div>
+          </div>
+
+          <!-- I. IDENTITY & SEPARATE GENDER / BUILD / AGE DROPDOWNS -->
+          <div class="section-block">
+            <h3 class="section-heading">I. Identity &amp; Physical Profile</h3>
+
+            <div style="margin-bottom: 0.9rem;">
+              <label class="field-label" for="charNameInput">Character Name *</label>
+              <div class="input-with-btn">
+                <input type="text" id="charNameInput" class="parchment-input" placeholder="e.g., Brynja Frost-Vein, J'zargo Moon-Claw..." />
+                <button type="button" id="randomLoreNameBtn" class="btn btn-iron">
+                  Random Lore Name
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label class="field-label" for="charGenderSelect">Gender</label>
+                <select id="charGenderSelect" class="parchment-select">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-Binary / Androgynous">Non-Binary / Androgynous</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="charBuildSelect">Build</label>
+                <select id="charBuildSelect" class="parchment-select">
+                  <option value="Lean & Wiry">Lean &amp; Wiry</option>
+                  <option value="Athletic & Agile" selected>Athletic &amp; Agile</option>
+                  <option value="Muscular & Broad">Muscular &amp; Broad</option>
+                  <option value="Heavy & Towering">Heavy &amp; Towering</option>
+                  <option value="Slight & Youthful">Slight &amp; Youthful</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="charAgeSelect">Age</label>
+                <select id="charAgeSelect" class="parchment-select">
+                  <option value="Young Adventurer / Teen">Young Adventurer / Teen</option>
+                  <option value="Young Adult" selected>Young Adult</option>
+                  <option value="Seasoned Warrior / Prime">Seasoned Warrior / Prime</option>
+                  <option value="Battle-Scarred Veteran">Battle-Scarred Veteran</option>
+                  <option value="Elder Sage">Elder Sage</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- II. 10 CLASSIC ELDER SCROLLS RACES -->
+          <div class="section-block">
+            <h3 class="section-heading">II. Elder Scrolls Race</h3>
+            <div id="raceSelectorGrid" class="race-grid"></div>
+            <div id="raceLoreCallout" class="lore-callout"></div>
+          </div>
+
+          <!-- III. 8 RPG CLASS ARCHETYPES -->
+          <div class="section-block">
+            <h3 class="section-heading">III. RPG Class Archetype</h3>
+            <div id="archetypeSelectorGrid" class="archetype-grid"></div>
+          </div>
+
+          <!-- IV. SIGNATURE WEAPON, ARMOR SET, TOP 3 SKILLS & DISTINCTIVE VISUAL FEATURE -->
+          <div class="section-block">
+            <h3 class="section-heading">IV. Gear, Skills &amp; Distinctive Visual Feature</h3>
+
+            <div class="grid-2" style="margin-bottom: 0.85rem;">
+              <div>
+                <label class="field-label" for="charWeaponInput">Signature Weapon</label>
+                <input type="text" id="charWeaponInput" class="parchment-input" placeholder="e.g., Skyforge Steel Greatsword" />
+              </div>
+              <div>
+                <label class="field-label" for="charArmorInput">Armor Set</label>
+                <input type="text" id="charArmorInput" class="parchment-input" placeholder="e.g., Fur-Trimmed Nordic Iron Plate Armor" />
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label class="field-label" for="charSkillsInput">Top 3 Skills</label>
+              <input type="text" id="charSkillsInput" class="parchment-input" placeholder="e.g., Heavy Armor, Two-Handed, Block" />
+            </div>
+
+            <div>
+              <label class="field-label" for="charVisualFeatureInput">Distinctive Visual Feature</label>
+              <input type="text" id="charVisualFeatureInput" class="parchment-input" placeholder="e.g., Glowing frost-blue rune scar over left eye" />
+              <div class="chip-row" id="visualFeatureChips">
+                <button type="button" class="feature-chip" data-feature="Glowing frost-blue rune scar over left eye">Frost-blue rune scar</button>
+                <button type="button" class="feature-chip" data-feature="Tattered crimson Jarl's cloak">Tattered crimson Jarl's cloak</button>
+                <button type="button" class="feature-chip" data-feature="Braided beard with dwarven bronze rings">Braided beard w/ bronze rings</button>
+                <button type="button" class="feature-chip" data-feature="Clockwork Dwemer prosthetic gauntlet">Clockwork Dwemer gauntlet</button>
+                <button type="button" class="feature-chip" data-feature="White wolf pelt mantle">White wolf pelt mantle</button>
+                <button type="button" class="feature-chip" data-feature="Glowing soul-gem lantern hanging from belt">Belt soul-gem lantern</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- V. AI COMIC BIO FORGE -->
+          <div class="section-block">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
+              <h3 class="section-heading" style="margin-bottom:0;">V. Graphic Novel Comic Bio</h3>
+              <button type="button" id="forgeComicBioBtn" class="btn btn-gold">
+                <span id="forgeBioBtnLabel">Forge Comic Bio with AI</span>
+              </button>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 0.75rem;">
+              <div>
+                <label class="field-label" for="bioTaglineInput">Tagline / Hero Title</label>
+                <input type="text" id="bioTaglineInput" class="parchment-input" placeholder="e.g., The Frost-Blade of High Hrothgar" />
+              </div>
+              <div>
+                <label class="field-label" for="bioCatchphraseInput">Battle Catchphrase</label>
+                <input type="text" id="bioCatchphraseInput" class="parchment-input" placeholder="e.g., 'By Ysmir's beard, let's warm up!'" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 0.75rem;">
+              <div>
+                <label class="field-label" for="bioSignatureMoveInput">Signature Comic Move</label>
+                <input type="text" id="bioSignatureMoveInput" class="parchment-input" placeholder="e.g., Whirlwind Shield-Bash & Frost Shout" />
+              </div>
+              <div>
+                <label class="field-label" for="bioQuirkInput">Party Quirk</label>
+                <input type="text" id="bioQuirkInput" class="parchment-input" placeholder="e.g., Collects sweetrolls in every tavern" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="bioBackstoryInput">Backstory Hook</label>
+              <textarea id="bioBackstoryInput" class="parchment-textarea" placeholder="Click 'Forge Comic Bio with AI' or write your hero's graphic novel backstory hook..."></textarea>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: FULL-BODY PORTRAIT STUDIO & SAVE TO CAST -->
+      <aside class="studio-sticky">
+        <div class="carved-stone riveted studio-card">
+          <div class="nordic-wood wood-banner" style="padding: 0.65rem 0.85rem; margin-bottom: 0.9rem;">
+            <div>
+              <span class="section-eyebrow">Concept Art Studio</span>
+              <h3 class="font-display" style="font-size: 1.05rem; font-weight: 800; color: #f6eedc;">Full-Body Portrait</h3>
+            </div>
+            <span class="aspect-pill">Head-to-Toe</span>
+          </div>
+
+          <div class="portrait-stage" id="portraitStage">
+            <img id="portraitPreviewImg" class="portrait-img hidden" alt="Full-body Skyrim graphic novel character portrait" />
+
+            <div id="portraitEmptyState" class="portrait-placeholder">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e2b453" stroke-width="1.6" style="margin: 0 auto 0.65rem; display:block; opacity:0.88;">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="font-display" style="font-size:0.95rem; font-weight:800; color:#f4e9d2; margin-bottom:0.35rem;">
+                Full-Body Splash Ready
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:#cbbda6;">
+                Set race, gender, build, age, armor, weapon, and visual flair, then click <strong>Generate Full-Body Portrait</strong>.
+              </p>
+            </div>
+
+            <div id="portraitLoadingOverlay" class="portrait-overlay-loading hidden">
+              <div class="spinner-ring"></div>
+              <div id="forgeStatusText" class="font-display" style="font-size:0.92rem; font-weight:800; color:var(--gold-bright); margin-bottom:0.35rem;">
+                Sketching silhouette in charcoal...
+              </div>
+              <div style="font-size:0.85rem; color:#d4c8b2;">
+                Rendering full-body comic book concept art
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" id="generatePortraitBtn" class="btn btn-gold btn-full">
+              <span id="generatePortraitBtnLabel">Generate Full-Body Portrait</span>
+            </button>
+
+            <div class="studio-sub-actions">
+              <button type="button" id="downloadPortraitBtn" class="btn btn-iron" disabled>
+                Download PNG
+              </button>
+              <button type="button" id="saveToCastBtn" class="btn btn-crimson">
+                <span id="saveToCastBtnLabel">Save to Cast</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="nordic-wood" style="padding: 0.9rem 1.1rem; border-radius: 12px; border: 2px solid var(--wood-trim);">
+          <div class="font-display" style="font-size:0.75rem; font-weight:800; color:var(--gold-bright); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.25rem;">
+            Cast Comparison Tip
+          </div>
+          <p style="margin:0; font-size:0.92rem; color:#e5dac7;">
+            Click <strong>Save to Cast</strong> to store your hero with their full-body portrait and comic bio, then view the whole party side-by-side in <strong>Graphic Novel Cast</strong>.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================
+         VIEW 2: GRAPHIC NOVEL CAST (SIDE-BY-SIDE ROSTER)
+         ================================================================= -->
+    <section id="castView" class="hidden">
+      <div class="carved-stone riveted cast-toolbar no-print">
+        <div class="nordic-wood wood-banner" style="margin-bottom:0; flex:1; min-width:240px;">
+          <div>
+            <span class="section-eyebrow">Side-by-Side Roster</span>
+            <h2 class="sheet-title">Graphic Novel Cast</h2>
+          </div>
+        </div>
+
+        <div class="cast-toolbar-actions">
+          <button type="button" id="loadSampleCastBtn" class="btn btn-iron">
+            Load Sample Cast
+          </button>
+          <button type="button" id="printCastBtn" class="btn btn-iron">
+            Print Cast
+          </button>
+          <button type="button" id="exportCastJsonBtn" class="btn btn-iron">
+            Export JSON
+          </button>
+          <label class="btn btn-iron" style="cursor:pointer;">
+            Import JSON
+            <input type="file" id="importCastJsonInput" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button type="button" id="backToForgeBtn" class="btn btn-gold">
+            + Character Forge
+          </button>
+        </div>
+      </div>
+
+      <div id="castEmptyState" class="weathered-parchment riveted empty-cast-box hidden">
+        <h3 class="font-display" style="font-size:1.35rem; font-weight:800; color:#24190e; margin-bottom:0.5rem;">
+          No Heroes in Your Cast Yet
+        </h3>
+        <p style="margin: 0 auto 1.25rem; max-width: 460px; color:#3d2d1d;">
+          Create a hero and click <strong>Save to Cast</strong> to compare characters side-by-side, or load a sample Skyrim cast to explore the roster right away.
+        </p>
+        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" id="emptyForgeBtn" class="btn btn-gold">Go to Character Forge</button>
+          <button type="button" id="emptySampleBtn" class="btn btn-iron">Load Sample Cast</button>
+        </div>
+      </div>
+
+      <div id="castComparisonGrid" class="cast-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirmModalBackdrop" class="modal-backdrop">
+    <div class="carved-stone riveted modal-card">
+      <h3 id="confirmModalTitle" class="font-display" style="font-size:1.15rem; font-weight:800; color:var(--gold-bright); margin-bottom:0.5rem;">
+        Confirm Action
+      </h3>
+      <p id="confirmModalBody" style="margin:0 0 1.25rem; color:#e5dccb;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+        <button type="button" id="confirmModalCancel" class="btn btn-iron">Cancel</button>
+        <button type="button" id="confirmModalConfirm" class="btn btn-crimson">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       APPLICATION LOGIC
+       =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------
+         1. ELDER SCROLLS LORE DATA: 10 RACES & 8 RPG ARCHETYPES
+         ----------------------------------------------------------------- */
+      const RACES = [
+        {
+          id: 'Nord',
+          name: 'Nord',
+          tag: 'Frost Resistance • Battlecry',
+          lore: 'Hardy citizens of Skyrim with 50% Frost Resistance and Battlecry to send foes fleeing; masters of steel, fur, and the Voice.',
+          visualPrompt: 'Nord human warrior from Skyrim with weathered Nordic features',
+          sampleNames: ['Brynja Frost-Vein', 'Torvald Storm-Blade', 'Astrid Ice-Breaker', 'Hakon Bear-Claw', 'Freya Snow-Strider']
+        },
+        {
+          id: 'Imperial',
+          name: 'Imperial',
+          tag: 'Voice of the Emperor • Bonus Gold',
+          lore: 'Natives of Cyrodiil who calm nearby foes with Voice of the Emperor and find extra septims in chests; versatile blades and leaders.',
+          visualPrompt: 'Imperial Cyrodiilic human adventurer with sharp noble features',
+          sampleNames: ['Cassian Valerius', 'Lucia Aurelia', 'Marcus Tullian', 'Helena Severa', 'Titus Varo']
+        },
+        {
+          id: 'Breton',
+          name: 'Breton',
+          tag: '25% Magic Resist • Dragonskin',
+          lore: 'From High Rock with innate 25% Magic Resistance and Dragonskin to absorb incoming spells; gifted mages and spell-knights.',
+          visualPrompt: 'Breton human spellcaster-knight from High Rock',
+          sampleNames: ['Rowan Delacroix', 'Evelyn Montclair', 'Garrick Ashcroft', 'Celine Beauchamp', 'Alastair Vance']
+        },
+        {
+          id: 'Redguard',
+          name: 'Redguard',
+          tag: 'Adrenaline Rush • Poison Resist',
+          lore: 'From Hammerfell with rapid Stamina recovery via Adrenaline Rush and 50% Poison Resistance; agile masters of scimitars and blades.',
+          visualPrompt: 'Redguard warrior from Hammerfell with dark skin and coiled hair or braids',
+          sampleNames: ['Tarek al-Rihad', 'Zara Blade-Dancer', 'Malik Dune-Walker', 'Nadia Sun-Spear', 'Kadin Sentinel']
+        },
+        {
+          id: 'Altmer',
+          name: 'Altmer',
+          tag: 'Highborn Magicka • Tall Frame',
+          lore: 'High Elves of Summerset Isles with a larger Magicka pool and Highborn rapid Magicka regeneration; supreme arcane casters.',
+          visualPrompt: 'Altmer High Elf with golden-hued skin, tall slender frame, and pointed ears',
+          sampleNames: ['Aurelion Star-Weaver', 'Calcelmo Dawn-Seer', 'Elenwen Bright-Spire', 'Soren Sun-Crest', 'Valenil Light-Binder']
+        },
+        {
+          id: 'Bosmer',
+          name: 'Bosmer',
+          tag: 'Command Animal • Poison & Disease Resist',
+          lore: 'Wood Elves of Valenwood with 50% Poison & Disease Resistance and Command Animal; unmatched archers and stealthy scouts.',
+          visualPrompt: 'Bosmer Wood Elf scout with pointed ears, keen forest eyes, and nimble frame',
+          sampleNames: ['Faendal Leaf-Whisper', 'Thalia Moss-Runner', 'Glarthir Swift-Arrow', 'Nimriel Briar-Step', 'Orin Fern-Shadow']
+        },
+        {
+          id: 'Dunmer',
+          name: 'Dunmer',
+          tag: '50% Flame Resist • Ancestor\'s Wrath',
+          lore: 'Dark Elves of Morrowind with 50% Fire Resistance and Ancestor\'s Wrath cloaking nearby foes in flames; deadly blades and mages.',
+          visualPrompt: 'Dunmer Dark Elf with ashen grey skin, glowing crimson eyes, and pointed ears',
+          sampleNames: ['Varyn Redoran', 'Seraia Ash-Walker', 'Teldryn Cinder-Blade', 'Ildari Telvanni', 'Dravos Ember-Eye']
+        },
+        {
+          id: 'Orsimer',
+          name: 'Orsimer',
+          tag: 'Berserker Rage • Master Smiths',
+          lore: 'Orcs of the strongholds who unleash Berserker Rage for double melee damage dealt and half taken; fierce heavy warriors and smiths.',
+          visualPrompt: 'Orsimer Orc warrior with olive-green skin, prominent lower tusks, and fierce brow',
+          sampleNames: ['Gorbash Iron-Tusk', 'Borgakh Steel-Heart', 'Urog Stone-Anvil', 'Mazoga Forge-Maiden', 'Durak Horn-Crusher']
+        },
+        {
+          id: 'Khajiit',
+          name: 'Khajiit',
+          tag: 'Claws • Night Eye',
+          lore: 'Feline adventurers from Elsweyr with deadly unarmed claws and Night Eye vision in dark ruins; swift, witty acrobats and thieves.',
+          visualPrompt: 'Khajiit feline humanoid adventurer with lynx or snow-leopard fur, feline ears, and tail',
+          sampleNames: ['J\'zargo Moon-Claw', 'Kharjo Sand-Runner', 'Ri\'saad Night-Whisker', 'M\'aiq Star-Tail', 'Do\'rasha Swift-Paw']
+        },
+        {
+          id: 'Argonian',
+          name: 'Argonian',
+          tag: 'Histskin • Waterbreathing',
+          lore: 'Reptilian natives of Black Marsh who breathe underwater, resist disease, and surge with Histskin health regeneration.',
+          visualPrompt: 'Argonian reptilian lizard-folk warrior with textured scales, horns/feathers, and tail',
+          sampleNames: ['Vasha Marsh-Strider', 'Deekus Deep-Scale', 'Jaree-Ra Reed-Tail', 'Talen-Jei Hist-Speaker', 'Shahvee Sun-Scale']
+        }
+      ];
+
+      const ARCHETYPES = [
+        {
+          id: 'Dragonborn Vanguard',
+          name: 'Dragonborn Vanguard',
+          subtitle: 'Heavy Armor & Melee Weapons',
+          weapon: 'Skyforge Steel Greatsword & Rune Shield',
+          armor: 'Fur-Trimmed Nordic Iron Plate Armor',
+          skills: 'Heavy Armor, Two-Handed, Block',
+          posePrompt: 'heroic armored warrior stance holding a heavy greatsword ready for battle'
+        },
+        {
+          id: 'Nightingale Shadow',
+          name: 'Nightingale Shadow',
+          subtitle: 'Light Armor Stealth Archer',
+          weapon: 'Ebony Recurve Bow & Twin Elven Daggers',
+          armor: 'Hooded Dark Leather & Shadow-Cloak Armor',
+          skills: 'Archery, Sneak, Light Armor',
+          posePrompt: 'crouched agile stealth archer pose drawing a recurve bow with hooded cloak'
+        },
+        {
+          id: 'Arcane Spellsword',
+          name: 'Arcane Spellsword',
+          subtitle: 'Blade & Destruction Magic',
+          weapon: 'Runed Silver Longsword & Flames in Off-Hand',
+          armor: 'Reinforced Battlemage Coat & Steel Gauntlets',
+          skills: 'One-Handed, Destruction, Light Armor',
+          posePrompt: 'dynamic battlemage stance wielding a runed sword in one hand and swirling magic fire in the other'
+        },
+        {
+          id: 'Elemental Archmage',
+          name: 'Elemental Archmage',
+          subtitle: 'Robes & Destruction Magic',
+          weapon: 'Dragon-Carved Arcane Staff & Frost Lightning',
+          armor: 'Layered Winterhold Archmage Robes & Satchels',
+          skills: 'Destruction, Alteration, Enchanting',
+          posePrompt: 'commanding wizard pose channeling crackling frost and lightning magic with an ornate staff'
+        },
+        {
+          id: 'Daedric Conjurer',
+          name: 'Daedric Conjurer',
+          subtitle: 'Summoner & Bound Weapons',
+          weapon: 'Glowing Ethereal Bound Battleaxe & Soul Tome',
+          armor: 'Rune-Stitched Mystic Hood & Dark Traveler Vestments',
+          skills: 'Conjuration, Mysticism, Restoration',
+          posePrompt: 'mystical summoner stance with glowing violet arcane runes and a spectral bound weapon'
+        },
+        {
+          id: 'Wandering Ranger',
+          name: 'Wandering Ranger',
+          subtitle: 'Wilderness Scout & Bow/Blade',
+          weapon: 'Twin Nordic Hunting Axes & Shortbow',
+          armor: 'Weathered Ranger Cloak, Boiled Leather & Fur Boots',
+          skills: 'Archery, One-Handed, Alchemy',
+          posePrompt: 'alert wilderness tracker stance with twin hand-axes and a bow slung across the back'
+        },
+        {
+          id: 'Holy Vigilant',
+          name: 'Holy Vigilant',
+          subtitle: 'Heavy Armor & Restoration/Mace',
+          weapon: 'Sun-Blessed Dawnguard Mace & Dawnbreaker Relic',
+          armor: 'Silver-Trimmed Vigilant Plate & Hooded Mantle',
+          skills: 'Restoration, Heavy Armor, One-Handed',
+          posePrompt: 'noble paladin stance raising a radiant war-mace and golden ward light'
+        },
+        {
+          id: 'Skald Battlemaster',
+          name: 'Skald Battlemaster',
+          subtitle: 'Medium Armor & Two-Handed/Shouts',
+          weapon: 'Engraved Nordic Warhammer & War-Horn',
+          armor: 'Scaled Wolf-Pelt Brigandine & Iron Bracers',
+          skills: 'Two-Handed, Speech (Shouts), Light Armor',
+          posePrompt: 'bold Nordic skald warrior stance resting a massive engraved warhammer over one shoulder'
+        }
+      ];
+
+      const STORAGE_KEY = 'skyrim_graphic_novel_cast_v3';
+
+      /* -----------------------------------------------------------------
+         2. APPLICATION STATE
+         ----------------------------------------------------------------- */
+      const state = {
+        race: 'Nord',
+        archetype: 'Dragonborn Vanguard',
+        portraitDataUrl: '',
+        editingId: null,
+        cast: []
+      };
+
+      /* -----------------------------------------------------------------
+         3. UTILITIES: HTML ESCAPE, TOAST, MODAL, LOCALSTORAGE
+         ----------------------------------------------------------------- */
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const banner = document.getElementById('toastBanner');
+        const msgEl = document.getElementById('toastMessage');
+        if (!banner || !msgEl) return;
+        msgEl.textContent = message;
+        banner.style.display = 'flex';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.style.display = 'none';
+        }, 3800);
+      }
+
+      function showConfirmDialog(title, message, onConfirm) {
+        const backdrop = document.getElementById('confirmModalBackdrop');
+        const titleEl = document.getElementById('confirmModalTitle');
+        const bodyEl = document.getElementById('confirmModalBody');
+        const cancelBtn = document.getElementById('confirmModalCancel');
+        const okBtn = document.getElementById('confirmModalConfirm');
+
+        titleEl.textContent = title;
+        bodyEl.textContent = message;
+        backdrop.style.display = 'flex';
+
+        const cleanup = () => {
+          backdrop.style.display = 'none';
+          cancelBtn.onclick = null;
+          okBtn.onclick = null;
+        };
+
+        cancelBtn.onclick = cleanup;
+        okBtn.onclick = () => {
+          cleanup();
+          if (typeof onConfirm === 'function') onConfirm();
+        };
+      }
+
+      function loadCastFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.cast = parsed;
+            }
+          }
+        } catch (err) {
+          state.cast = [];
+        }
+        updateCastBadge();
+      }
+
+      function saveCastToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cast));
+        } catch (err) {
+          showToast('Local storage limit reached—export your Cast JSON to keep a backup.');
+        }
+        updateCastBadge();
+      }
+
+      function updateCastBadge() {
+        const pill = document.getElementById('castCountPill');
+        if (pill) pill.textContent = String(state.cast.length);
+      }
+
+      /* -----------------------------------------------------------------
+         4. RACE & ARCHETYPE SELECTOR RENDERING
+         ----------------------------------------------------------------- */
+      function renderRaceGrid() {
+        const grid = document.getElementById('raceSelectorGrid');
+        const callout = document.getElementById('raceLoreCallout');
+        if (!grid) return;
+
+        grid.innerHTML = RACES.map(race => {
+          const selected = race.id === state.race ? 'selected' : '';
+          return `
+            <button type="button" class="choice-card ${selected}" data-race-id="${escapeHtml(race.id)}">
+              <span class="choice-card-title">${escapeHtml(race.name)}</span>
+              <span class="choice-card-sub">${escapeHtml(race.tag)}</span>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-race-id]').forEach(btn => {
+          btn.addEventListener('click', () => selectRace(btn.getAttribute('data-race-id')));
+        });
+
+        const currentRace = RACES.find(r => r.id === state.race) || RACES[0];
+        if (callout) {
+          callout.innerHTML = `<strong>${escapeHtml(currentRace.name)} Lore &amp; Traits:</strong> ${escapeHtml(currentRace.lore)}`;
+        }
+      }
+
+      function selectRace(raceId) {
+        state.race = raceId;
+        renderRaceGrid();
+      }
+
+      function renderArchetypeGrid() {
+        const grid = document.getElementById('archetypeSelectorGrid');
+        if (!grid) return;
+
+        grid.innerHTML = ARCHETYPES.map(arch => {
+          const selected = arch.id === state.archetype ? 'selected' : '';
+          return `
+            <button type="button" class="choice-card ${selected}" data-arch-id="${escapeHtml(arch.id)}">
+              <span class="choice-card-title">${escapeHtml(arch.name)}</span>
+              <span class="choice-card-sub">${escapeHtml(arch.subtitle)}</span>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-arch-id]').forEach(btn => {
+          btn.addEventListener('click', () => selectArchetype(btn.getAttribute('data-arch-id'), false));
+        });
+      }
+
+      function selectArchetype(archId, preserveGear) {
+        state.archetype = archId;
+        renderArchetypeGrid();
+
+        if (!preserveGear) {
+          const arch = ARCHETYPES.find(a => a.id === archId);
+          if (arch) {
+            document.getElementById('charWeaponInput').value = arch.weapon;
+            document.getElementById('charArmorInput').value = arch.armor;
+            document.getElementById('charSkillsInput').value = arch.skills;
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------
+         5. NAVIGATION BETWEEN CHARACTER FORGE & GRAPHIC NOVEL CAST
+         ----------------------------------------------------------------- */
+      function switchView(viewName) {
+        const forgeView = document.getElementById('forgeView');
+        const castView = document.getElementById('castView');
+        const navForgeBtn = document.getElementById('navForgeBtn');
+        const navCastBtn = document.getElementById('navCastBtn');
+
+        if (viewName === 'cast') {
+          forgeView.classList.add('hidden');
+          castView.classList.remove('hidden');
+          navForgeBtn.classList.remove('active');
+          navCastBtn.classList.add('active');
+          renderCastGrid();
+        } else {
+          castView.classList.add('hidden');
+          forgeView.classList.remove('hidden');
+          navCastBtn.classList.remove('active');
+          navForgeBtn.classList.add('active');
+        }
+      }
+
+      /* -----------------------------------------------------------------
+         6. LORE NAME, FULL RANDOMIZER & SHEET RESET
+         ----------------------------------------------------------------- */
+      function pickRandomLoreName() {
+        const raceObj = RACES.find(r => r.id === state.race) || RACES[0];
+        const names = raceObj.sampleNames;
+        const current = document.getElementById('charNameInput').value.trim();
+        let chosen = names[Math.floor(Math.random() * names.length)];
+        if (chosen === current && names.length > 1) {
+          chosen = names[(names.indexOf(chosen) + 1) % names.length];
+        }
+        document.getElementById('charNameInput').value = chosen;
+      }
+
+      function randomizeHero() {
+        const randRace = RACES[Math.floor(Math.random() * RACES.length)];
+        const randArch = ARCHETYPES[Math.floor(Math.random() * ARCHETYPES.length)];
+        const genderSel = document.getElementById('charGenderSelect');
+        const buildSel = document.getElementById('charBuildSelect');
+        const ageSel = document.getElementById('charAgeSelect');
+        const chips = document.querySelectorAll('#visualFeatureChips .feature-chip');
+
+        selectRace(randRace.id);
+        selectArchetype(randArch.id, false);
+        pickRandomLoreName();
+
+        genderSel.selectedIndex = Math.floor(Math.random() * genderSel.options.length);
+        buildSel.selectedIndex = Math.floor(Math.random() * buildSel.options.length);
+        ageSel.selectedIndex = Math.floor(Math.random() * ageSel.options.length);
+
+        if (chips.length > 0) {
+          const randChip = chips[Math.floor(Math.random() * chips.length)];
+          document.getElementById('charVisualFeatureInput').value = randChip.getAttribute('data-feature');
+        }
+
+        showToast(`Forged a random ${randRace.name} ${randArch.name}!`);
+      }
+
+      function resetSheet() {
+        state.editingId = null;
+        state.portraitDataUrl = '';
+        document.getElementById('forgeModeHeading').textContent = 'Forge Main Character';
+        document.getElementById('saveToCastBtnLabel').textContent = 'Save to Cast';
+        document.getElementById('charNameInput').value = '';
+        document.getElementById('charGenderSelect').value = 'Female';
+        document.getElementById('charBuildSelect').value = 'Athletic & Agile';
+        document.getElementById('charAgeSelect').value = 'Young Adult';
+        document.getElementById('charVisualFeatureInput').value = 'Glowing frost-blue rune scar over left eye';
+        document.getElementById('bioTaglineInput').value = '';
+        document.getElementById('bioCatchphraseInput').value = '';
+        document.getElementById('bioSignatureMoveInput').value = '';
+        document.getElementById('bioQuirkInput').value = '';
+        document.getElementById('bioBackstoryInput').value = '';
+
+        selectRace('Nord');
+        selectArchetype('Dragonborn Vanguard', false);
+        updatePortraitDisplay('');
+        showToast('Started a fresh parchment sheet.');
+      }
+
+      function updatePortraitDisplay(dataUrl) {
+        state.portraitDataUrl = dataUrl || '';
+        const img = document.getElementById('portraitPreviewImg');
+        const empty = document.getElementById('portraitEmptyState');
+        const dlBtn = document.getElementById('downloadPortraitBtn');
+
+        if (state.portraitDataUrl) {
+          img.src = state.portraitDataUrl;
+          img.classList.remove('hidden');
+          empty.classList.add('hidden');
+          dlBtn.disabled = false;
+        } else {
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+          empty.classList.remove('hidden');
+          dlBtn.disabled = true;
+        }
+      }
+
+      /* -----------------------------------------------------------------
+         7. EXPONENTIAL BACKOFF FETCH HELPER
+         ----------------------------------------------------------------- */
+      async function fetchWithBackoff(url, options, maxRetries = 3) {
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const response = await fetch(url, options);
+            if (response.ok) return response;
+            if (response.status !== 429 && response.status < 500) {
+              return response;
+            }
+          } catch (err) {
+            if (attempt === maxRetries) throw err;
+          }
+          if (attempt < maxRetries) {
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+          }
+        }
+        throw new Error('Request failed after retries');
+      }
+
+      /* -----------------------------------------------------------------
+         8. AI COMIC BIO FORGE (GEMINI API + RICH OFFLINE FALLBACK)
+         ----------------------------------------------------------------- */
+      function buildRichOfflineComicBio(hero) {
+        const firstWeaponWord = (hero.weapon || 'blade').split(/\s+/)[0];
+        const primarySkill = (hero.skills || 'heroic grit').split(',')[0].trim();
+        return {
+          tagline: `The ${hero.race} ${hero.archetype} of Skyrim`,
+          catchphrase: `"By the Nine, stand clear—${firstWeaponWord} is warmed up and ready!"`,
+          signatureMove: `${primarySkill} Sky-Breaker: leaps into the fray with a dramatic comic-panel strike that echoes across the hold.`,
+          quirk: `Always stops mid-adventure to inspect ancient runes—and never passes up a warm sweetroll.`,
+          backstory: `A ${hero.age.toLowerCase()} ${hero.race} with a ${hero.build.toLowerCase()} frame and ${hero.visualFeature || 'a fearless spirit'}, ${hero.name} stepped out of the snowstorms armed with ${hero.weapon}. Now they are determined to turn the tide of Skyrim's greatest adventure.`
+        };
+      }
+
+      async function forgeComicBio() {
+        const btn = document.getElementById('forgeComicBioBtn');
+        const label = document.getElementById('forgeBioBtnLabel');
+        const hero = collectFormHeroData();
+        if (!hero.name) {
+          pickRandomLoreName();
+          hero.name = document.getElementById('charNameInput').value.trim();
+        }
+
+        btn.disabled = true;
+        label.textContent = 'Forging Comic Bio...';
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const promptText = `Create a fun, kid-friendly (PG/E10+ graphic novel) Elder Scrolls Skyrim character bio for:
+- Name: ${hero.name}
+- Race: ${hero.race}
+- Gender: ${hero.gender}
+- Build: ${hero.build}
+- Age: ${hero.age}
+- RPG Class Archetype: ${hero.archetype}
+- Signature Weapon: ${hero.weapon}
+- Armor Set: ${hero.armor}
+- Top 3 Skills: ${hero.skills}
+- Distinctive Visual Feature: ${hero.visualFeature}
+
+Return ONLY valid JSON with these exact keys:
+- "tagline": punchy graphic novel hero title / tagline (max 8 words)
+- "catchphrase": memorable 1-sentence battle cry or witty quote
+- "signatureMove": 1-sentence description of their signature comic-panel action move
+- "quirk": 1-sentence fun party quirk
+- "backstory": 2-3 punchy sentences for their graphic novel backstory hook`;
+
+        const payload = {
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                tagline: { type: 'STRING' },
+                catchphrase: { type: 'STRING' },
+                signatureMove: { type: 'STRING' },
+                quirk: { type: 'STRING' },
+                backstory: { type: 'STRING' }
+              },
+              required: ['tagline', 'catchphrase', 'signatureMove', 'quirk', 'backstory']
+            }
+          }
+        };
+
+        try {
+          const resp = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!resp.ok) throw new Error('Gemini API unavailable');
+          const data = await resp.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('Empty bio payload');
+
+          const bio = JSON.parse(rawText);
+          document.getElementById('bioTaglineInput').value = bio.tagline || '';
+          document.getElementById('bioCatchphraseInput').value = bio.catchphrase || '';
+          document.getElementById('bioSignatureMoveInput').value = bio.signatureMove || '';
+          document.getElementById('bioQuirkInput').value = bio.quirk || '';
+          document.getElementById('bioBackstoryInput').value = bio.backstory || '';
+          showToast(`Forged Comic Bio for ${hero.name}!`);
+        } catch (err) {
+          const fallback = buildRichOfflineComicBio(hero);
+          document.getElementById('bioTaglineInput').value = fallback.tagline;
+          document.getElementById('bioCatchphraseInput').value = fallback.catchphrase;
+          document.getElementById('bioSignatureMoveInput').value = fallback.signatureMove;
+          document.getElementById('bioQuirkInput').value = fallback.quirk;
+          document.getElementById('bioBackstoryInput').value = fallback.backstory;
+          showToast(`Forged Comic Bio for ${hero.name} (ready to edit!).`);
+        } finally {
+          btn.disabled = false;
+          label.textContent = 'Forge Comic Bio with AI';
+        }
+      }
+
+      /* -----------------------------------------------------------------
+         9. FULL-BODY GRAPHIC NOVEL PORTRAIT GENERATOR
+         ----------------------------------------------------------------- */
+      async function generateFullBodyPortrait() {
+        const btn = document.getElementById('generatePortraitBtn');
+        const label = document.getElementById('generatePortraitBtnLabel');
+        const overlay = document.getElementById('portraitLoadingOverlay');
+        const statusText = document.getElementById('forgeStatusText');
+
+        const hero = collectFormHeroData();
+        const raceObj = RACES.find(r => r.id === hero.race) || RACES[0];
+        const archObj = ARCHETYPES.find(a => a.id === hero.archetype) || ARCHETYPES[0];
+
+        const statusSteps = [
+          'Sketching full-body proportions in charcoal...',
+          'Inking armor plates, boots & comic linework...',
+          'Adding signature weapon & visual flair...',
+          'Finishing Skyrim graphic novel color wash...'
+        ];
+        let stepIdx = 0;
+        statusText.textContent = statusSteps[0];
+        const timer = setInterval(() => {
+          stepIdx = (stepIdx + 1) % statusSteps.length;
+          statusText.textContent = statusSteps[stepIdx];
+        }, 2200);
+
+        btn.disabled = true;
+        label.textContent = 'Generating Full-Body Portrait...';
+        overlay.classList.remove('hidden');
+
+        const prompt = `Full-body character concept art illustration from head to boots, vertical framing showing the entire standing character from top of head/ears to boots/feet planted on rugged Skyrim stone and snow.
+Character Identity: ${hero.gender}, ${hero.age} ${raceObj.visualPrompt} with a ${hero.build} build.
+RPG Class & Pose: ${archObj.name} in a ${archObj.posePrompt}.
+Armor Set & Weapon: Wearing ${hero.armor}, wielding ${hero.weapon}.
+Distinctive Visual Feature: ${hero.visualFeature || 'weathered Nordic traveler cloak'}.
+Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired by Elder Scrolls Skyrim, bold hand-inked linework, weathered parchment and muted iron-and-gold tones with dramatic rim lighting, misty Nordic mountain ruins in the background. Full body head-to-toe visible, no text, no speech bubbles, no watermarks.`;
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [{ text: prompt }]
+          }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: '9:16' }
+          }
+        };
+
+        try {
+          const resp = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!resp.ok) {
+            throw new Error(`Portrait API error ${resp.status}`);
+          }
+
+          const result = await resp.json();
+          const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (!imgPart || !imgPart.inlineData?.data) {
+            throw new Error('No image returned');
+          }
+
+          const mime = imgPart.inlineData.mimeType || 'image/png';
+          const dataUrl = `data:${mime};base64,${imgPart.inlineData.data}`;
+          updatePortraitDisplay(dataUrl);
+          showToast('Full-body graphic novel portrait generated!');
+        } catch (err) {
+          showToast('Could not generate portrait right now—please try again.');
+        } finally {
+          clearInterval(timer);
+          overlay.classList.add('hidden');
+          btn.disabled = false;
+          label.textContent = 'Generate Full-Body Portrait';
+        }
+      }
+
+      function downloadPortraitPng() {
+        if (!state.portraitDataUrl) return;
+        const baseName = (document.getElementById('charNameInput').value.trim() || 'skyrim_hero')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '_');
+        const link = document.createElement('a');
+        link.href = state.portraitDataUrl;
+        link.download = `${baseName}_full_body_portrait.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      /* -----------------------------------------------------------------
+         10. SAVE TO CAST & SIDE-BY-SIDE GRAPHIC NOVEL CAST MANAGER
+         ----------------------------------------------------------------- */
+      function collectFormHeroData() {
+        return {
+          name: document.getElementById('charNameInput').value.trim(),
+          gender: document.getElementById('charGenderSelect').value,
+          build: document.getElementById('charBuildSelect').value,
+          age: document.getElementById('charAgeSelect').value,
+          race: state.race,
+          archetype: state.archetype,
+          weapon: document.getElementById('charWeaponInput').value.trim() || 'Forged Steel Blade',
+          armor: document.getElementById('charArmorInput').value.trim() || 'Nordic Traveler Armor',
+          skills: document.getElementById('charSkillsInput').value.trim() || 'Combat, Survival, Lore',
+          visualFeature: document.getElementById('charVisualFeatureInput').value.trim(),
+          tagline: document.getElementById('bioTaglineInput').value.trim(),
+          catchphrase: document.getElementById('bioCatchphraseInput').value.trim(),
+          signatureMove: document.getElementById('bioSignatureMoveInput').value.trim(),
+          quirk: document.getElementById('bioQuirkInput').value.trim(),
+          backstory: document.getElementById('bioBackstoryInput').value.trim(),
+          portraitDataUrl: state.portraitDataUrl
+        };
+      }
+
+      function saveToCast(switchToCastAfter) {
+        const data = collectFormHeroData();
+        if (!data.name) {
+          showToast('Please enter a character name before saving to the cast.');
+          document.getElementById('charNameInput').focus();
+          return;
+        }
+
+        if (state.editingId) {
+          const idx = state.cast.findIndex(h => h.id === state.editingId);
+          if (idx !== -1) {
+            state.cast[idx] = { ...data, id: state.editingId };
+            saveCastToStorage();
+            showToast(`Updated ${data.name} in Graphic Novel Cast!`);
+            if (switchToCastAfter) switchView('cast');
+            return;
+          }
+        }
+
+        const newHero = {
+          ...data,
+          id: 'hero_' + Date.now()
+        };
+        state.cast.push(newHero);
+        state.editingId = newHero.id;
+        document.getElementById('forgeModeHeading').textContent = `Editing: ${newHero.name}`;
+        document.getElementById('saveToCastBtnLabel').textContent = 'Update in Cast';
+        saveCastToStorage();
+        showToast(`Saved ${newHero.name} to Graphic Novel Cast!`);
+        if (switchToCastAfter) switchView('cast');
+      }
+
+      function renderCastGrid() {
+        const grid = document.getElementById('castComparisonGrid');
+        const emptyState = document.getElementById('castEmptyState');
+        if (!grid || !emptyState) return;
+
+        if (state.cast.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        grid.innerHTML = state.cast.map((hero, idx) => {
+          const profileLine = [hero.gender, hero.build, hero.age].filter(Boolean).join(' • ');
+          return `
+            <article class="weathered-parchment riveted cast-card">
+              <div>
+                <div class="nordic-wood cast-card-banner">
+                  <span class="font-display" style="font-size:0.74rem; font-weight:800; color:var(--gold-bright); letter-spacing:0.08em; padding-left:0.65rem;">
+                    #${idx + 1} • ${escapeHtml(hero.race)}
+                  </span>
+                  <span class="aspect-pill" style="margin-right:0.65rem;">
+                    ${escapeHtml(hero.archetype)}
+                  </span>
+                </div>
+
+                <div class="cast-portrait-box">
+                  ${hero.portraitDataUrl
+                    ? `<img src="${hero.portraitDataUrl}" alt="${escapeHtml(hero.name)}" class="portrait-img" />`
+                    : `<div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; text-align:center; color:#cbbda6;">
+                         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e2b453" stroke-width="1.6" style="margin-bottom:0.45rem; opacity:0.75;">
+                           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                           <circle cx="12" cy="7" r="4"/>
+                         </svg>
+                         <span class="font-display" style="font-size:0.76rem; letter-spacing:0.06em;">Full-Body Portrait Pending</span>
+                       </div>`
+                  }
+                  <div class="cast-portrait-caption">
+                    <h3 class="font-display" style="font-size:1.2rem; font-weight:900; color:var(--gold-bright); line-height:1.15;">
+                      ${escapeHtml(hero.name)}
+                    </h3>
+                    <div style="font-size:0.88rem; font-style:italic; color:#ede3cf;">
+                      ${escapeHtml(hero.tagline || `${hero.race} ${hero.archetype}`)}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cast-card-body">
+                  <div class="cast-meta-pill">${escapeHtml(profileLine)}</div>
+
+                  ${hero.catchphrase ? `<div class="cast-quote">“${escapeHtml(hero.catchphrase.replace(/^["“]|["”]$/g, ''))}”</div>` : ''}
+
+                  <div>
+                    <strong>Weapon:</strong> ${escapeHtml(hero.weapon)}<br/>
+                    <strong>Armor Set:</strong> ${escapeHtml(hero.armor)}<br/>
+                    <strong>Top 3 Skills:</strong> ${escapeHtml(hero.skills)}
+                    ${hero.visualFeature ? `<br/><strong>Visual Feature:</strong> ${escapeHtml(hero.visualFeature)}` : ''}
+                  </div>
+
+                  ${hero.signatureMove ? `<div><strong>Signature Move:</strong> ${escapeHtml(hero.signatureMove)}</div>` : ''}
+                  ${hero.quirk ? `<div><strong>Party Quirk:</strong> ${escapeHtml(hero.quirk)}</div>` : ''}
+
+                  <p style="margin:0; padding-top:0.45rem; border-top:1px dashed rgba(74,52,28,0.3); font-size:0.93rem;">
+                    ${escapeHtml(hero.backstory || 'A brave adventurer forging their legend across Skyrim.')}
+                  </p>
+                </div>
+              </div>
+
+              <div class="cast-card-footer no-print">
+                <button type="button" class="btn btn-iron btn-sm" style="flex:1;" data-edit-id="${escapeHtml(hero.id)}">
+                  Load to Forge
+                </button>
+                <button type="button" class="btn btn-parchment btn-sm" data-dup-id="${escapeHtml(hero.id)}">
+                  Duplicate
+                </button>
+                <button type="button" class="btn btn-crimson btn-sm" data-del-id="${escapeHtml(hero.id)}">
+                  Delete
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => loadHeroIntoForge(btn.getAttribute('data-edit-id')));
+        });
+        grid.querySelectorAll('[data-dup-id]').forEach(btn => {
+          btn.addEventListener('click', () => duplicateCastHero(btn.getAttribute('data-dup-id')));
+        });
+        grid.querySelectorAll('[data-del-id]').forEach(btn => {
+          btn.addEventListener('click', () => deleteCastHero(btn.getAttribute('data-del-id')));
+        });
+      }
+
+      function loadHeroIntoForge(heroId) {
+        const hero = state.cast.find(h => h.id === heroId);
+        if (!hero) return;
+
+        state.editingId = hero.id;
+        document.getElementById('forgeModeHeading').textContent = `Editing: ${hero.name}`;
+        document.getElementById('saveToCastBtnLabel').textContent = 'Update in Cast';
+        document.getElementById('charNameInput').value = hero.name || '';
+        document.getElementById('charGenderSelect').value = hero.gender || 'Female';
+        document.getElementById('charBuildSelect').value = hero.build || 'Athletic & Agile';
+        document.getElementById('charAgeSelect').value = hero.age || 'Young Adult';
+        document.getElementById('charWeaponInput').value = hero.weapon || '';
+        document.getElementById('charArmorInput').value = hero.armor || '';
+        document.getElementById('charSkillsInput').value = hero.skills || '';
+        document.getElementById('charVisualFeatureInput').value = hero.visualFeature || '';
+        document.getElementById('bioTaglineInput').value = hero.tagline || '';
+        document.getElementById('bioCatchphraseInput').value = hero.catchphrase || '';
+        document.getElementById('bioSignatureMoveInput').value = hero.signatureMove || '';
+        document.getElementById('bioQuirkInput').value = hero.quirk || '';
+        document.getElementById('bioBackstoryInput').value = hero.backstory || '';
+
+        selectRace(hero.race || 'Nord');
+        selectArchetype(hero.archetype || 'Dragonborn Vanguard', true);
+        updatePortraitDisplay(hero.portraitDataUrl || '');
+        switchView('forge');
+        showToast(`Loaded ${hero.name} into Character Forge.`);
+      }
+
+      function duplicateCastHero(heroId) {
+        const hero = state.cast.find(h => h.id === heroId);
+        if (!hero) return;
+        const copy = {
+          ...hero,
+          id: 'hero_' + Date.now(),
+          name: `${hero.name} (Copy)`
+        };
+        state.cast.push(copy);
+        saveCastToStorage();
+        renderCastGrid();
+        showToast(`Duplicated ${hero.name}.`);
+      }
+
+      function deleteCastHero(heroId) {
+        const hero = state.cast.find(h => h.id === heroId);
+        if (!hero) return;
+        showConfirmDialog(
+          'Delete Character?',
+          `Remove "${hero.name}" from your Graphic Novel Cast?`,
+          () => {
+            state.cast = state.cast.filter(h => h.id !== heroId);
+            if (state.editingId === heroId) {
+              state.editingId = null;
+              document.getElementById('forgeModeHeading').textContent = 'Forge Main Character';
+              document.getElementById('saveToCastBtnLabel').textContent = 'Save to Cast';
+            }
+            saveCastToStorage();
+            renderCastGrid();
+            showToast(`Deleted ${hero.name}.`);
+          }
+        );
+      }
+
+      function loadSampleCast() {
+        const stamp = Date.now();
+        const samples = [
+          {
+            id: 'sample_1_' + stamp,
+            name: 'Brynja Frost-Vein',
+            gender: 'Female',
+            build: 'Muscular & Broad',
+            age: 'Young Adult',
+            race: 'Nord',
+            archetype: 'Dragonborn Vanguard',
+            weapon: 'Skyforge Steel Greatsword & Rune Shield',
+            armor: 'Fur-Trimmed Nordic Iron Plate Armor',
+            skills: 'Heavy Armor, Two-Handed, Block',
+            visualFeature: 'Glowing frost-blue rune scar over left eye',
+            tagline: 'The Frost-Blade of High Hrothgar',
+            catchphrase: 'Frost and iron—let us see what the mountain throws at us next!',
+            signatureMove: 'Glacier Cleave: slams her rune shield to freeze foes before a sweeping blade strike.',
+            quirk: 'Rates every village in Skyrim strictly by the quality of its warm apple cabbage stew.',
+            backstory: 'Raised on tales of ancient Dragonborn heroes, Brynja set out across Skyrim when strange frost runes awakened over her eye. Now she rallies a bold party of young adventurers to face the return of dragons.',
+            portraitDataUrl: ''
+          },
+          {
+            id: 'sample_2_' + (stamp + 1),
+            name: "J'zargo Moon-Claw",
+            gender: 'Male',
+            build: 'Lean & Wiry',
+            age: 'Young Adventurer / Teen',
+            race: 'Khajiit',
+            archetype: 'Elemental Archmage',
+            weapon: 'Dragon-Carved Arcane Staff & Spark Scrolls',
+            armor: 'Layered Winterhold Archmage Robes & Satchels',
+            skills: 'Destruction, Alteration, Enchanting',
+            visualFeature: 'Glowing soul-gem lantern hanging from belt',
+            tagline: 'The Most Ambitious Mage in Winterhold',
+            catchphrase: "J'zargo meant to do that—mostly!",
+            signatureMove: 'Comet Whisker Barrage: unleashes crackling lightning arcs from his staff tip.',
+            quirk: 'Keeps dozens of experimental scrolls in his satchel and insists on naming every spell.',
+            backstory: 'A clever young Khajiit scholar from the College of Winterhold who pairs big spell ambitions with quick paws. Even when a spark goes sideways, his enthusiasm lights up the whole party.',
+            portraitDataUrl: ''
+          },
+          {
+            id: 'sample_3_' + (stamp + 2),
+            name: 'Seraia Ash-Walker',
+            gender: 'Female',
+            build: 'Athletic & Agile',
+            age: 'Seasoned Warrior / Prime',
+            race: 'Dunmer',
+            archetype: 'Nightingale Shadow',
+            weapon: 'Ebony Recurve Bow & Twin Elven Daggers',
+            armor: 'Hooded Dark Leather & Shadow-Cloak Armor',
+            skills: 'Archery, Sneak, Light Armor',
+            visualFeature: "Tattered crimson Jarl's cloak",
+            tagline: 'The Phantom Archer of Riften',
+            catchphrase: 'You heard the wind—not my footsteps.',
+            signatureMove: 'Cinder-Arrow Volley: leaps from high ledges to loose three pinpoint shots.',
+            quirk: 'Never leaves a dungeon without checking every chest for curious Dwemer trinkets.',
+            backstory: 'A sharp-eyed Dunmer scout who knows every secret trail and rooftop across Skyrim. She watches over her companions from the shadows with calm precision and quick wit.',
+            portraitDataUrl: ''
+          }
+        ];
+
+        state.cast = state.cast.concat(samples);
+        saveCastToStorage();
+        renderCastGrid();
+        showToast('Loaded 3 sample Skyrim heroes into your cast!');
+      }
+
+      function exportCastJson() {
+        const blob = new Blob([JSON.stringify(state.cast, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'chronicles_of_skyrim_cast.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported cast JSON.');
+      }
+
+      function importCastJson(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!Array.isArray(parsed)) throw new Error('Expected cast array');
+            state.cast = parsed;
+            saveCastToStorage();
+            renderCastGrid();
+            showToast(`Imported ${parsed.length} character(s) into Graphic Novel Cast!`);
+          } catch (err) {
+            showToast('Could not import JSON—please select a valid cast export file.');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      }
+
+      /* -----------------------------------------------------------------
+         11. INITIALIZATION & EVENT WIRING
+         ----------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        try {
+          loadCastFromStorage();
+          renderRaceGrid();
+          selectArchetype('Dragonborn Vanguard', false);
+          document.getElementById('charVisualFeatureInput').value = 'Glowing frost-blue rune scar over left eye';
+
+          // Primary navigation
+          document.getElementById('navForgeBtn').addEventListener('click', () => switchView('forge'));
+          document.getElementById('navCastBtn').addEventListener('click', () => switchView('cast'));
+          document.getElementById('backToForgeBtn').addEventListener('click', () => switchView('forge'));
+          document.getElementById('emptyForgeBtn').addEventListener('click', () => switchView('forge'));
+
+          // Quick header & cast toolbar actions
+          document.getElementById('headerSampleCastBtn').addEventListener('click', () => {
+            loadSampleCast();
+            switchView('cast');
+          });
+          document.getElementById('loadSampleCastBtn').addEventListener('click', loadSampleCast);
+          document.getElementById('emptySampleBtn').addEventListener('click', loadSampleCast);
+
+          document.getElementById('headerPrintCastBtn').addEventListener('click', () => {
+            switchView('cast');
+            setTimeout(() => window.print(), 120);
+          });
+          document.getElementById('printCastBtn').addEventListener('click', () => window.print());
+
+          document.getElementById('headerExportJsonBtn').addEventListener('click', exportCastJson);
+          document.getElementById('exportCastJsonBtn').addEventListener('click', exportCastJson);
+
+          document.getElementById('headerImportJsonInput').addEventListener('change', (e) => {
+            importCastJson(e);
+            switchView('cast');
+          });
+          document.getElementById('importCastJsonInput').addEventListener('change', importCastJson);
+
+          // Forge sheet controls
+          document.getElementById('randomLoreNameBtn').addEventListener('click', pickRandomLoreName);
+          document.getElementById('randomizeAllBtn').addEventListener('click', randomizeHero);
+          document.getElementById('resetSheetBtn').addEventListener('click', resetSheet);
+
+          // Visual feature chips
+          document.querySelectorAll('#visualFeatureChips .feature-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+              document.getElementById('charVisualFeatureInput').value = chip.getAttribute('data-feature');
+            });
+          });
+
+          // AI Comic Bio, Portrait Studio & Save to Cast
+          document.getElementById('forgeComicBioBtn').addEventListener('click', forgeComicBio);
+          document.getElementById('generatePortraitBtn').addEventListener('click', generateFullBodyPortrait);
+          document.getElementById('downloadPortraitBtn').addEventListener('click', downloadPortraitPng);
+          document.getElementById('saveToCastBtn').addEventListener('click', () => saveToCast(true));
+        } catch (err) {
+          console.error('Forge startup warning:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
