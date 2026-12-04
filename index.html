@@ -1117,11 +1117,11 @@
             <div class="grid-2" style="margin-bottom: 0.85rem;">
               <div>
                 <label class="field-label" for="charWeaponInput">Signature Weapon</label>
-                <input type="text" id="charWeaponInput" class="parchment-input" placeholder="e.g., Skyforge Steel Greatsword" />
+                <select id="charWeaponInput" class="parchment-select"></select>
               </div>
               <div>
                 <label class="field-label" for="charArmorInput">Armor Set</label>
-                <input type="text" id="charArmorInput" class="parchment-input" placeholder="e.g., Fur-Trimmed Nordic Iron Plate Armor" />
+                <select id="charArmorInput" class="parchment-select"></select>
               </div>
             </div>
 
@@ -1132,15 +1132,7 @@
 
             <div>
               <label class="field-label" for="charVisualFeatureInput">Distinctive Visual Feature</label>
-              <input type="text" id="charVisualFeatureInput" class="parchment-input" placeholder="e.g., Glowing frost-blue rune scar over left eye" />
-              <div class="chip-row" id="visualFeatureChips">
-                <button type="button" class="feature-chip" data-feature="Glowing frost-blue rune scar over left eye">Frost-blue rune scar</button>
-                <button type="button" class="feature-chip" data-feature="Tattered crimson Jarl's cloak">Tattered crimson Jarl's cloak</button>
-                <button type="button" class="feature-chip" data-feature="Braided beard with dwarven bronze rings">Braided beard w/ bronze rings</button>
-                <button type="button" class="feature-chip" data-feature="Clockwork Dwemer prosthetic gauntlet">Clockwork Dwemer gauntlet</button>
-                <button type="button" class="feature-chip" data-feature="White wolf pelt mantle">White wolf pelt mantle</button>
-                <button type="button" class="feature-chip" data-feature="Glowing soul-gem lantern hanging from belt">Belt soul-gem lantern</button>
-              </div>
+              <select id="charVisualFeatureInput" class="parchment-select"></select>
             </div>
           </div>
 
@@ -1607,6 +1599,72 @@
         'Skald Battlemaster': ['M6 4h14v5H6z', 'M13 9v12']
       };
 
+      /* Picklist options for gear and visual feature. Archetype defaults are
+         included automatically so choosing a class always matches a list entry. */
+      const WEAPON_OPTIONS = [
+        ...new Set([
+          ...ARCHETYPES.map(a => a.weapon),
+          'Ancient Nord Battleaxe & Round Shield',
+          'Orcish Warhammer & Iron Shield',
+          'Curved Redguard Scimitars (Dual-Wielded)',
+          'Silver Spear & Steel Buckler',
+          'Elven Longbow & Quiver of Glass Arrows',
+          'Dwarven Crossbow & Short Sword',
+          'Throwing Knives & Poisoned Dagger',
+          'Ice-Wrapped Frost Staff & Spellbook',
+          'Black Greatsword with Glowing Runes'
+        ])
+      ];
+
+      const ARMOR_OPTIONS = [
+        ...new Set([
+          ...ARCHETYPES.map(a => a.armor),
+          'Orcish Heavy Plate & Horned Helm',
+          'Dwarven Bronze Plate & Gauntlets',
+          'Imperial Legion Cuirass & Crimson Cape',
+          'Glass Elven Light Armor',
+          'Studded Leather Hunter Armor',
+          'Fur-Lined Hide Armor & Wolf-Pelt Cloak',
+          'Shadowy Thief Leathers & Face Wrap',
+          'Mage Apprentice Robes & Hood',
+          'Ornate Gilded Noble Regalia'
+        ])
+      ];
+
+      const VISUAL_FEATURE_OPTIONS = [
+        'Glowing frost-blue rune scar over left eye',
+        "Tattered crimson Jarl's cloak",
+        'Braided beard with dwarven bronze rings',
+        'Clockwork Dwemer prosthetic gauntlet',
+        'White wolf pelt mantle',
+        'Glowing soul-gem lantern hanging from belt',
+        'Ritual war paint across the cheeks',
+        'Dragon-bone pauldron on one shoulder',
+        'Fur-lined hood with frost-crusted edges',
+        'Long white braids with silver beads',
+        'Glowing amber eyes',
+        'Dragon-scale tattoo sleeve'
+      ];
+
+      function populateSelect(id, options) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+      }
+
+      // Sets a field; if a select doesn't contain the value (e.g. an older saved hero), it is added as an option.
+      function setFieldValue(id, value) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.tagName === 'SELECT' && value && !Array.from(el.options).some(o => o.value === value)) {
+          const opt = document.createElement('option');
+          opt.value = value;
+          opt.textContent = value;
+          el.appendChild(opt);
+        }
+        el.value = value;
+      }
+
       function iconSvg(paths) {
         const body = (paths || []).map(d => `<path d="${d}"/>`).join('');
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -1726,7 +1784,7 @@
         const genderSel = document.getElementById('charGenderSelect');
         const buildSel = document.getElementById('charBuildSelect');
         const ageSel = document.getElementById('charAgeSelect');
-        const chips = document.querySelectorAll('#visualFeatureChips .feature-chip');
+        const featureSel = document.getElementById('charVisualFeatureInput');
 
         selectRace(randRace.id);
         selectArchetype(randArch.id, false);
@@ -1736,10 +1794,7 @@
         buildSel.selectedIndex = Math.floor(Math.random() * buildSel.options.length);
         ageSel.selectedIndex = Math.floor(Math.random() * ageSel.options.length);
 
-        if (chips.length > 0) {
-          const randChip = chips[Math.floor(Math.random() * chips.length)];
-          document.getElementById('charVisualFeatureInput').value = randChip.getAttribute('data-feature');
-        }
+        featureSel.selectedIndex = Math.floor(Math.random() * featureSel.options.length);
 
         showToast(`Forged a random ${randRace.name} ${randArch.name}!`);
       }
@@ -2165,10 +2220,10 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
         document.getElementById('charGenderSelect').value = hero.gender || 'Female';
         document.getElementById('charBuildSelect').value = hero.build || 'Athletic & Agile';
         document.getElementById('charAgeSelect').value = hero.age || 'Young Adult';
-        document.getElementById('charWeaponInput').value = hero.weapon || '';
-        document.getElementById('charArmorInput').value = hero.armor || '';
+        setFieldValue('charWeaponInput', hero.weapon || '');
+        setFieldValue('charArmorInput', hero.armor || '');
         document.getElementById('charSkillsInput').value = hero.skills || '';
-        document.getElementById('charVisualFeatureInput').value = hero.visualFeature || '';
+        setFieldValue('charVisualFeatureInput', hero.visualFeature || '');
         document.getElementById('bioTaglineInput').value = hero.tagline || '';
         document.getElementById('bioCatchphraseInput').value = hero.catchphrase || '';
         document.getElementById('bioSignatureMoveInput').value = hero.signatureMove || '';
@@ -2322,6 +2377,9 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
          ----------------------------------------------------------------- */
       document.addEventListener('DOMContentLoaded', function () {
         try {
+          populateSelect('charWeaponInput', WEAPON_OPTIONS);
+          populateSelect('charArmorInput', ARMOR_OPTIONS);
+          populateSelect('charVisualFeatureInput', VISUAL_FEATURE_OPTIONS);
           loadCastFromStorage();
           renderRaceGrid();
           selectArchetype('Dragonborn Vanguard', false);
@@ -2360,13 +2418,6 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
           document.getElementById('randomLoreNameBtn').addEventListener('click', pickRandomLoreName);
           document.getElementById('randomizeAllBtn').addEventListener('click', randomizeHero);
           document.getElementById('resetSheetBtn').addEventListener('click', resetSheet);
-
-          // Visual feature chips
-          document.querySelectorAll('#visualFeatureChips .feature-chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-              document.getElementById('charVisualFeatureInput').value = chip.getAttribute('data-feature');
-            });
-          });
 
           // AI Comic Bio, Portrait Studio & Save to Cast
           document.getElementById('forgeComicBioBtn').addEventListener('click', forgeComicBio);
