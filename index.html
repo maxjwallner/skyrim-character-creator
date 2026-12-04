@@ -1812,12 +1812,12 @@ Return ONLY valid JSON with these exact keys:
         label.textContent = 'Generating Full-Body Portrait...';
         overlay.classList.remove('hidden');
 
-        const prompt = `Full-body character concept art illustration from head to boots, vertical framing showing the entire standing character from top of head/ears to boots/feet planted on rugged Skyrim stone and snow.
+        const prompt = `FRAMING (most important): a wide, full-length character turnaround-style shot, as if the camera is standing far back. The ENTIRE standing character is visible from the top of the head all the way down to the soles of both boots, with both feet fully in frame and clear empty space above the head and below the feet. The character fills roughly 75% of the frame height and is centered. This is NOT a portrait, NOT a bust, NOT a close-up, and NOT cropped at the chest, waist or knees.
 Character Identity: ${hero.gender}, ${hero.age} ${raceObj.visualPrompt} with a ${hero.build} build.
-RPG Class & Pose: ${archObj.name} in a ${archObj.posePrompt}.
-Armor Set & Weapon: Wearing ${hero.armor}, wielding ${hero.weapon}.
-Distinctive Visual Feature: ${hero.visualFeature || 'weathered Nordic traveler cloak'}.
-Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired by Elder Scrolls Skyrim, bold hand-inked linework, weathered parchment and muted iron-and-gold tones with dramatic rim lighting, misty Nordic mountain ruins in the background. Full body head-to-toe visible, no text, no speech bubbles, no watermarks.`;
+RPG Class & Pose: ${archObj.name} in a ${archObj.posePrompt}, shown in a full-body standing pose with legs and boots visible, standing on rugged Skyrim stone and snow.
+Armor Set & Weapon: Wearing ${hero.armor} (shown head to toe, including boots), wielding ${hero.weapon}.
+Distinctive Visual Feature (a small detail on the full figure, do not zoom in on it): ${hero.visualFeature || 'weathered Nordic traveler cloak'}.
+Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired by Elder Scrolls Skyrim, bold hand-inked linework, weathered parchment and muted iron-and-gold tones with dramatic rim lighting, misty Nordic mountain ruins in the background. No text, no speech bubbles, no watermarks.`;
 
         const apiKey = '';
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
@@ -1855,6 +1855,7 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
           updatePortraitDisplay(dataUrl);
           showToast('Full-body graphic novel portrait generated!');
         } catch (err) {
+          console.error('Portrait generation failed:', err);
           showToast('Could not generate portrait right now—please try again.');
         } finally {
           clearInterval(timer);
