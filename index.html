@@ -497,6 +497,94 @@
       }
     }
 
+    /* Race & archetype tile icons */
+    .choice-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #5e3e26;
+      background: rgba(58, 41, 23, 0.1);
+      border: 1.5px solid rgba(74, 52, 28, 0.38);
+      transition: all 0.15s ease;
+    }
+
+    .choice-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .choice-card:hover .choice-icon {
+      color: #9c7224;
+      border-color: #9c7224;
+    }
+
+    .choice-card.selected .choice-icon {
+      color: var(--gold-bright);
+      background: rgba(226, 180, 83, 0.12);
+      border-color: var(--gold-bright);
+    }
+
+    .race-tile {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.4rem;
+      padding: 0.75rem 0.35rem;
+    }
+
+    .arch-tile {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      padding: 0.55rem 0.75rem;
+    }
+
+    .arch-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lore-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .trait-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.45rem 0 0.5rem;
+    }
+
+    .trait-chip {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #2b2218;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-dim);
+    }
+
+    .lore-text {
+      margin: 0;
+    }
+
     .chip-row {
       display: flex;
       flex-wrap: wrap;
@@ -1494,6 +1582,36 @@
       /* -----------------------------------------------------------------
          4. RACE & ARCHETYPE SELECTOR RENDERING
          ----------------------------------------------------------------- */
+      /* Original line-art icons (24x24 grid, drawn with currentColor strokes) */
+      const RACE_ICONS = {
+        Nord: ['M6 16v-3a6 6 0 0 1 12 0v3z', 'M12 8v8', 'M6.2 12.5C4 12 3 9.5 3.8 7', 'M17.8 12.5C20 12 21 9.5 20.2 7'],
+        Imperial: ['M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z', 'M4 20.5h16'],
+        Breton: ['M6 21V9h12v12z', 'M6 9V5h3v2h2V5h2v2h2V5h3v4', 'M10.5 21v-5a1.5 1.5 0 0 1 3 0v5'],
+        Redguard: ['M19 4C12 5 7 10 6 17l3 1c1-4 5-9 10-14z', 'M5.5 14.5l4 4', 'M4 20l2-2'],
+        Altmer: ['M12 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0', 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1'],
+        Bosmer: ['M5 19C5 10 10 5 20 4c0 10-5 15-14 15z', 'M5 19L15 9'],
+        Dunmer: ['M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-10z'],
+        Orsimer: ['M4 8h13c0 3-3 4-5 4v3h3v3H8v-3h3v-3C8 12 4 11 4 8z', 'M17 8h3'],
+        Khajiit: ['M5 9l1-5 4 3h4l4-3 1 5v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z', 'M9 12.5h.01M15 12.5h.01', 'M11 16h2'],
+        Argonian: ['M2.5 12C5 7.5 8.5 6 12 6s7 1.5 9.5 6c-2.5 4.5-6 6-9.5 6s-7-1.5-9.5-6z', 'M12 8.5c1 1.2 1 5.8 0 7-1-1.2-1-5.8 0-7z']
+      };
+
+      const ARCHETYPE_ICONS = {
+        'Dragonborn Vanguard': ['M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z', 'M12 11m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0'],
+        'Nightingale Shadow': ['M7 3c8 2 8 16 0 18', 'M7 3v18', 'M3 12h14M14 9l3 3-3 3'],
+        'Arcane Spellsword': ['M20 4L10 14', 'M7.5 12l4.5 4.5', 'M9 15l-4.5 4.5', 'M5 3l.9 2.1L8 6l-2.1.9L5 9l-.9-2.1L2 6l2.1-.9z'],
+        'Elemental Archmage': ['M13 2L4 14h7l-1 8 9-12h-7z'],
+        'Daedric Conjurer': ['M12 12a1.5 1.5 0 0 1 3 0 3.5 3.5 0 0 1-7 0 5.5 5.5 0 0 1 11 0 7.5 7.5 0 0 1-15 0'],
+        'Wandering Ranger': ['M12 3l5 7h-3l4 6H6l4-6H7z', 'M12 16v5'],
+        'Holy Vigilant': ['M16 8m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0', 'M13.5 10.5L4 20', 'M3 21l2-2', 'M16 3v1.5M21 8h-1.5M20 4l-1 1'],
+        'Skald Battlemaster': ['M6 4h14v5H6z', 'M13 9v12']
+      };
+
+      function iconSvg(paths) {
+        const body = (paths || []).map(d => `<path d="${d}"/>`).join('');
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+      }
+
       function renderRaceGrid() {
         const grid = document.getElementById('raceSelectorGrid');
         const callout = document.getElementById('raceLoreCallout');
@@ -1502,9 +1620,9 @@
         grid.innerHTML = RACES.map(race => {
           const selected = race.id === state.race ? 'selected' : '';
           return `
-            <button type="button" class="choice-card ${selected}" data-race-id="${escapeHtml(race.id)}">
+            <button type="button" class="choice-card race-tile ${selected}" data-race-id="${escapeHtml(race.id)}" title="${escapeHtml(race.tag)}" aria-pressed="${selected ? 'true' : 'false'}">
+              <span class="choice-icon">${iconSvg(RACE_ICONS[race.id])}</span>
               <span class="choice-card-title">${escapeHtml(race.name)}</span>
-              <span class="choice-card-sub">${escapeHtml(race.tag)}</span>
             </button>
           `;
         }).join('');
@@ -1515,7 +1633,12 @@
 
         const currentRace = RACES.find(r => r.id === state.race) || RACES[0];
         if (callout) {
-          callout.innerHTML = `<strong>${escapeHtml(currentRace.name)} Lore &amp; Traits:</strong> ${escapeHtml(currentRace.lore)}`;
+          const traits = currentRace.tag.split('•').map(t => t.trim()).filter(Boolean);
+          callout.innerHTML = `
+            <div class="lore-title">${escapeHtml(currentRace.name)}</div>
+            <div class="trait-row">${traits.map(t => `<span class="trait-chip">${escapeHtml(t)}</span>`).join('')}</div>
+            <p class="lore-text">${escapeHtml(currentRace.lore)}</p>
+          `;
         }
       }
 
@@ -1531,9 +1654,12 @@
         grid.innerHTML = ARCHETYPES.map(arch => {
           const selected = arch.id === state.archetype ? 'selected' : '';
           return `
-            <button type="button" class="choice-card ${selected}" data-arch-id="${escapeHtml(arch.id)}">
-              <span class="choice-card-title">${escapeHtml(arch.name)}</span>
-              <span class="choice-card-sub">${escapeHtml(arch.subtitle)}</span>
+            <button type="button" class="choice-card arch-tile ${selected}" data-arch-id="${escapeHtml(arch.id)}" aria-pressed="${selected ? 'true' : 'false'}">
+              <span class="choice-icon">${iconSvg(ARCHETYPE_ICONS[arch.id])}</span>
+              <span class="arch-text">
+                <span class="choice-card-title">${escapeHtml(arch.name)}</span>
+                <span class="choice-card-sub">${escapeHtml(arch.subtitle)}</span>
+              </span>
             </button>
           `;
         }).join('');
