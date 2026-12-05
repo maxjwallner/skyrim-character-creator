@@ -8,9 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       DESIGN TOKENS & RUGGED NORDIC WOOD, STONE, IRON & PARCHMENT SYSTEM
-       ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -59,7 +56,6 @@
       margin: 0;
     }
 
-    /* Weathered Nordic Timber / Wood */
     .nordic-wood {
       background-color: var(--wood-dark);
       background-image:
@@ -70,7 +66,6 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(226, 180, 83, 0.22);
     }
 
-    /* Carved Nordic Slate Stone Frame */
     .carved-stone {
       background-color: var(--stone-dark);
       background-image:
@@ -86,7 +81,6 @@
       position: relative;
     }
 
-    /* Weathered Parchment Sheet */
     .weathered-parchment {
       background-color: var(--parchment-base);
       background-image:
@@ -103,7 +97,6 @@
       position: relative;
     }
 
-    /* Hammered Iron Corner Rivets (Top + Bottom) */
     .riveted::before,
     .riveted::after {
       content: '';
@@ -121,9 +114,6 @@
     .riveted::before { left: 10px; }
     .riveted::after { right: 10px; }
 
-    /* =====================================================================
-       HEADER & QUICK ACTIONS BAR
-       ===================================================================== */
     .app-header {
       position: sticky;
       top: 0;
@@ -254,9 +244,6 @@
       padding: 1.5rem 1.25rem 3.5rem;
     }
 
-    /* =====================================================================
-       STONE OUTER FRAME + PARCHMENT CHARACTER SHEET
-       ===================================================================== */
     .forge-grid {
       display: grid;
       grid-template-columns: 1.38fr 0.94fr;
@@ -340,9 +327,6 @@
       gap: 0.5rem;
     }
 
-    /* =====================================================================
-       INPUTS, SELECTS & TEXTAREAS
-       ===================================================================== */
     .field-label {
       display: block;
       font-family: var(--font-display);
@@ -414,9 +398,6 @@
       }
     }
 
-    /* =====================================================================
-       RACE & ARCHETYPE CARDS + VISUAL FEATURE CHIPS
-       ===================================================================== */
     .race-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -497,7 +478,6 @@
       }
     }
 
-    /* Race & archetype tile icons */
     .choice-icon {
       width: 42px;
       height: 42px;
@@ -612,9 +592,6 @@
       border-color: var(--gold-dim);
     }
 
-    /* =====================================================================
-       BUTTONS
-       ===================================================================== */
     .btn {
       appearance: none;
       font-family: var(--font-display);
@@ -688,9 +665,6 @@
       width: 100%;
     }
 
-    /* =====================================================================
-       FULL-BODY PORTRAIT STUDIO (RIGHT COLUMN)
-       ===================================================================== */
     .studio-sticky {
       position: sticky;
       top: 86px;
@@ -731,8 +705,9 @@
     .portrait-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 15;
-      max-height: 530px;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      max-height: none;
       margin: 0 auto 1rem;
       border-radius: 10px;
       overflow: hidden;
@@ -798,9 +773,6 @@
       gap: 0.6rem;
     }
 
-    /* =====================================================================
-       SIDE-BY-SIDE GRAPHIC NOVEL CAST GRID
-       ===================================================================== */
     .cast-toolbar {
       padding: 1.2rem 1.35rem;
       margin-bottom: 1.5rem;
@@ -842,7 +814,7 @@
     .cast-portrait-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 13;
+      aspect-ratio: 9 / 16;
       background: #161412;
       border-bottom: 2px solid #4a3520;
       overflow: hidden;
@@ -903,9 +875,6 @@
       margin: 1rem auto;
     }
 
-    /* =====================================================================
-       TOAST & CONFIRM MODAL
-       ===================================================================== */
     .toast-banner {
       position: fixed;
       bottom: 20px;
@@ -970,9 +939,6 @@
 </head>
 <body>
 
-  <!-- ===================================================================
-       TOP HEADER: NORDIC OAK TIMBER, NAVIGATION TABS & QUICK CAST ACTIONS
-       =================================================================== -->
   <header class="nordic-wood app-header no-print">
     <div class="header-inner">
       <div class="brand-block">
@@ -1019,21 +985,13 @@
     </div>
   </header>
 
-  <!-- ===================================================================
-       MAIN WORKSPACE
-       =================================================================== -->
   <main class="main-container">
 
-    <!-- =================================================================
-         VIEW 1: CHARACTER FORGE
-         ================================================================= -->
     <section id="forgeView" class="forge-grid">
 
-      <!-- LEFT COLUMN: CARVED STONE FRAME + WEATHERED PARCHMENT SHEET -->
       <div class="carved-stone riveted stone-sheet-frame">
         <div class="weathered-parchment parchment-sheet">
 
-          <!-- Weathered Wood Header Banner -->
           <div class="nordic-wood wood-banner">
             <div>
               <span class="section-eyebrow">Hero Dossier &amp; Story Sheet</span>
@@ -1049,7 +1007,6 @@
             </div>
           </div>
 
-          <!-- I. IDENTITY & SEPARATE GENDER / BUILD / AGE DROPDOWNS -->
           <div class="section-block">
             <h3 class="section-heading">I. Identity &amp; Physical Profile</h3>
 
@@ -1069,13 +1026,14 @@
                 <select id="charGenderSelect" class="parchment-select">
                   <option value="Female">Female</option>
                   <option value="Male">Male</option>
-                  <option value="Non-Binary / Androgynous">Non-Binary / Androgynous</option>
                 </select>
               </div>
 
               <div>
                 <label class="field-label" for="charBuildSelect">Build</label>
                 <select id="charBuildSelect" class="parchment-select">
+                  <option value="Short & Scrawny">Short &amp; Scrawny</option>
+                  <option value="Short & Stout">Short &amp; Stout</option>
                   <option value="Lean & Wiry">Lean &amp; Wiry</option>
                   <option value="Athletic & Agile" selected>Athletic &amp; Agile</option>
                   <option value="Muscular & Broad">Muscular &amp; Broad</option>
@@ -1097,20 +1055,17 @@
             </div>
           </div>
 
-          <!-- II. 10 CLASSIC ELDER SCROLLS RACES -->
           <div class="section-block">
             <h3 class="section-heading">II. Elder Scrolls Race</h3>
             <div id="raceSelectorGrid" class="race-grid"></div>
             <div id="raceLoreCallout" class="lore-callout"></div>
           </div>
 
-          <!-- III. 8 RPG CLASS ARCHETYPES -->
           <div class="section-block">
             <h3 class="section-heading">III. RPG Class Archetype</h3>
             <div id="archetypeSelectorGrid" class="archetype-grid"></div>
           </div>
 
-          <!-- IV. SIGNATURE WEAPON, ARMOR SET, TOP 3 SKILLS & DISTINCTIVE VISUAL FEATURE -->
           <div class="section-block">
             <h3 class="section-heading">IV. Gear, Skills &amp; Distinctive Visual Feature</h3>
 
@@ -1126,8 +1081,8 @@
             </div>
 
             <div style="margin-bottom: 0.85rem;">
-              <label class="field-label" for="charSkillsInput">Top 3 Skills</label>
-              <input type="text" id="charSkillsInput" class="parchment-input" placeholder="e.g., Heavy Armor, Two-Handed, Block" />
+              <label class="field-label" for="charSkillsInput">Preferred Fighting Style</label>
+              <input type="text" id="charSkillsInput" class="parchment-input" placeholder="e.g., Relentless shield-and-greatsword frontline brawler" />
             </div>
 
             <div>
@@ -1136,7 +1091,6 @@
             </div>
           </div>
 
-          <!-- V. AI COMIC BIO FORGE -->
           <div class="section-block">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
               <h3 class="section-heading" style="margin-bottom:0;">V. Graphic Novel Comic Bio</h3>
@@ -1176,7 +1130,6 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: FULL-BODY PORTRAIT STUDIO & SAVE TO CAST -->
       <aside class="studio-sticky">
         <div class="carved-stone riveted studio-card">
           <div class="nordic-wood wood-banner" style="padding: 0.65rem 0.85rem; margin-bottom: 0.9rem;">
@@ -1184,7 +1137,7 @@
               <span class="section-eyebrow">Concept Art Studio</span>
               <h3 class="font-display" style="font-size: 1.05rem; font-weight: 800; color: #f6eedc;">Full-Body Portrait</h3>
             </div>
-            <span class="aspect-pill">Head-to-Toe</span>
+            <span class="aspect-pill">9:16 Full-Body</span>
           </div>
 
           <div class="portrait-stage" id="portraitStage">
@@ -1242,9 +1195,6 @@
       </aside>
     </section>
 
-    <!-- =================================================================
-         VIEW 2: GRAPHIC NOVEL CAST (SIDE-BY-SIDE ROSTER)
-         ================================================================= -->
     <section id="castView" class="hidden">
       <div class="carved-stone riveted cast-toolbar no-print">
         <div class="nordic-wood wood-banner" style="margin-bottom:0; flex:1; min-width:240px;">
@@ -1257,6 +1207,9 @@
         <div class="cast-toolbar-actions">
           <button type="button" id="loadSampleCastBtn" class="btn btn-iron">
             Load Sample Cast
+          </button>
+          <button type="button" id="generateMissingPortraitsBtn" class="btn btn-gold hidden">
+            Generate Missing Portraits
           </button>
           <button type="button" id="printCastBtn" class="btn btn-iron">
             Print Cast
@@ -1292,12 +1245,10 @@
 
   </main>
 
-  <!-- Toast Notification -->
   <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
     <span id="toastMessage"></span>
   </div>
 
-  <!-- Custom Confirmation Modal -->
   <div id="confirmModalBackdrop" class="modal-backdrop">
     <div class="carved-stone riveted modal-card">
       <h3 id="confirmModalTitle" class="font-display" style="font-size:1.15rem; font-weight:800; color:var(--gold-bright); margin-bottom:0.5rem;">
@@ -1311,16 +1262,10 @@
     </div>
   </div>
 
-  <!-- ===================================================================
-       APPLICATION LOGIC
-       =================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      /* -----------------------------------------------------------------
-         1. ELDER SCROLLS LORE DATA: 10 RACES & 8 RPG ARCHETYPES
-         ----------------------------------------------------------------- */
       const RACES = [
         {
           id: 'Nord',
@@ -1411,7 +1356,7 @@
           subtitle: 'Heavy Armor & Melee Weapons',
           weapon: 'Skyforge Steel Greatsword & Rune Shield',
           armor: 'Fur-Trimmed Nordic Iron Plate Armor',
-          skills: 'Heavy Armor, Two-Handed, Block',
+          skills: 'Relentless shield-and-greatsword frontline brawler who holds the line',
           posePrompt: 'heroic armored warrior stance holding a heavy greatsword ready for battle'
         },
         {
@@ -1420,7 +1365,7 @@
           subtitle: 'Light Armor Stealth Archer',
           weapon: 'Ebony Recurve Bow & Twin Elven Daggers',
           armor: 'Hooded Dark Leather & Shadow-Cloak Armor',
-          skills: 'Archery, Sneak, Light Armor',
+          skills: 'Silent rooftop sniper and shadow-ambusher who strikes before being seen',
           posePrompt: 'crouched agile stealth archer pose drawing a recurve bow with hooded cloak'
         },
         {
@@ -1429,7 +1374,7 @@
           subtitle: 'Blade & Destruction Magic',
           weapon: 'Runed Silver Longsword & Flames in Off-Hand',
           armor: 'Reinforced Battlemage Coat & Steel Gauntlets',
-          skills: 'One-Handed, Destruction, Light Armor',
+          skills: 'Acrobatic blade-and-fire skirmisher weaving sword slashes with close-range spells',
           posePrompt: 'dynamic battlemage stance wielding a runed sword in one hand and swirling magic fire in the other'
         },
         {
@@ -1438,7 +1383,7 @@
           subtitle: 'Robes & Destruction Magic',
           weapon: 'Dragon-Carved Arcane Staff & Frost Lightning',
           armor: 'Layered Winterhold Archmage Robes & Satchels',
-          skills: 'Destruction, Alteration, Enchanting',
+          skills: 'Long-range elemental artillery caster unleashing sweeping frost and lightning blasts',
           posePrompt: 'commanding wizard pose channeling crackling frost and lightning magic with an ornate staff'
         },
         {
@@ -1447,7 +1392,7 @@
           subtitle: 'Summoner & Bound Weapons',
           weapon: 'Glowing Ethereal Bound Battleaxe & Soul Tome',
           armor: 'Rune-Stitched Mystic Hood & Dark Traveler Vestments',
-          skills: 'Conjuration, Mysticism, Restoration',
+          skills: 'Tactical rift-summoner calling spectral allies while rushing in with bound weapons',
           posePrompt: 'mystical summoner stance with glowing violet arcane runes and a spectral bound weapon'
         },
         {
@@ -1456,7 +1401,7 @@
           subtitle: 'Wilderness Scout & Bow/Blade',
           weapon: 'Twin Nordic Hunting Axes & Shortbow',
           armor: 'Weathered Ranger Cloak, Boiled Leather & Fur Boots',
-          skills: 'Archery, One-Handed, Alchemy',
+          skills: 'Fast-moving wilderness flanker mixing rapid bow shots with twin-axe rushes',
           posePrompt: 'alert wilderness tracker stance with twin hand-axes and a bow slung across the back'
         },
         {
@@ -1465,7 +1410,7 @@
           subtitle: 'Heavy Armor & Restoration/Mace',
           weapon: 'Sun-Blessed Dawnguard Mace & Dawnbreaker Relic',
           armor: 'Silver-Trimmed Vigilant Plate & Hooded Mantle',
-          skills: 'Restoration, Heavy Armor, One-Handed',
+          skills: 'Protective paladin-guardian smashing undead while shielding allies with radiant wards',
           posePrompt: 'noble paladin stance raising a radiant war-mace and golden ward light'
         },
         {
@@ -1474,27 +1419,54 @@
           subtitle: 'Medium Armor & Two-Handed/Shouts',
           weapon: 'Engraved Nordic Warhammer & War-Horn',
           armor: 'Scaled Wolf-Pelt Brigandine & Iron Bracers',
-          skills: 'Two-Handed, Speech (Shouts), Light Armor',
+          skills: 'Thunderous warhammer charger who breaks enemy formations with booming battle-shouts',
           posePrompt: 'bold Nordic skald warrior stance resting a massive engraved warhammer over one shoulder'
         }
       ];
 
+      const BUILD_SILHOUETTES = {
+        'Short & Scrawny': {
+          frameRatio: '60% of the vertical frame height with generous empty space above the head',
+          anatomy: 'noticeably short stature (well below average height), very thin narrow shoulders, spindly slender arms and legs, and a small, lightweight, scrawny silhouette'
+        },
+        'Short & Stout': {
+          frameRatio: '64% of the vertical frame height with generous empty space above the head',
+          anatomy: 'noticeably short, compact, stocky stature (well below average height), wide barrel chest, broad thick shoulders, heavy muscular limbs, and a dense, low-to-the-ground silhouette'
+        },
+        'Lean & Wiry': {
+          frameRatio: '74% of the vertical frame height',
+          anatomy: 'tallish, slender, sinewy stature with narrow hips, long lean limbs, and a taut, whip-thin athletic silhouette'
+        },
+        'Athletic & Agile': {
+          frameRatio: '75% of the vertical frame height',
+          anatomy: 'well-proportioned, balanced medium-tall stature with toned shoulders, nimble limbs, and an agile hero silhouette'
+        },
+        'Muscular & Broad': {
+          frameRatio: '78% of the vertical frame height',
+          anatomy: 'tall, heavily muscled stature with wide broad shoulders, thick powerful arms, strong chest, and a commanding heroic silhouette'
+        },
+        'Heavy & Towering': {
+          frameRatio: '84% of the vertical frame height',
+          anatomy: 'imposing, towering giant stature (head-and-shoulders taller than average), massive wide shoulders, thick tree-trunk limbs, and a huge, hulking heavyweight silhouette'
+        },
+        'Slight & Youthful': {
+          frameRatio: '67% of the vertical frame height',
+          anatomy: 'petite, youthful, smaller-than-average stature with narrow shoulders, slim proportions, and a light, energetic apprentice silhouette'
+        }
+      };
+
       const STORAGE_KEY = 'skyrim_graphic_novel_cast_v3';
 
-      /* -----------------------------------------------------------------
-         2. APPLICATION STATE
-         ----------------------------------------------------------------- */
       const state = {
         race: 'Nord',
         archetype: 'Dragonborn Vanguard',
         portraitDataUrl: '',
         editingId: null,
-        cast: []
+        cast: [],
+        generatingCastIds: {},
+        isBatchGeneratingCast: false
       };
 
-      /* -----------------------------------------------------------------
-         3. UTILITIES: HTML ESCAPE, TOAST, MODAL, LOCALSTORAGE
-         ----------------------------------------------------------------- */
       function escapeHtml(str) {
         if (!str) return '';
         return String(str)
@@ -1571,10 +1543,6 @@
         if (pill) pill.textContent = String(state.cast.length);
       }
 
-      /* -----------------------------------------------------------------
-         4. RACE & ARCHETYPE SELECTOR RENDERING
-         ----------------------------------------------------------------- */
-      /* Original line-art icons (24x24 grid, drawn with currentColor strokes) */
       const RACE_ICONS = {
         Nord: ['M6 16v-3a6 6 0 0 1 12 0v3z', 'M12 8v8', 'M6.2 12.5C4 12 3 9.5 3.8 7', 'M17.8 12.5C20 12 21 9.5 20.2 7'],
         Imperial: ['M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z', 'M4 20.5h16'],
@@ -1599,8 +1567,6 @@
         'Skald Battlemaster': ['M6 4h14v5H6z', 'M13 9v12']
       };
 
-      /* Picklist options for gear and visual feature. Archetype defaults are
-         included automatically so choosing a class always matches a list entry. */
       const WEAPON_OPTIONS = [
         ...new Set([
           ...ARCHETYPES.map(a => a.weapon),
@@ -1627,6 +1593,8 @@
           'Fur-Lined Hide Armor & Wolf-Pelt Cloak',
           'Shadowy Thief Leathers & Face Wrap',
           'Mage Apprentice Robes & Hood',
+          'Midnight Mystic Mage Robes & Sash',
+          'Sun-Embroidered Cleric Robes & Stole',
           'Ornate Gilded Noble Regalia'
         ])
       ];
@@ -1652,7 +1620,6 @@
         el.innerHTML = options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
       }
 
-      // Sets a field; if a select doesn't contain the value (e.g. an older saved hero), it is added as an option.
       function setFieldValue(id, value) {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1741,9 +1708,6 @@
         }
       }
 
-      /* -----------------------------------------------------------------
-         5. NAVIGATION BETWEEN CHARACTER FORGE & GRAPHIC NOVEL CAST
-         ----------------------------------------------------------------- */
       function switchView(viewName) {
         const forgeView = document.getElementById('forgeView');
         const castView = document.getElementById('castView');
@@ -1764,9 +1728,6 @@
         }
       }
 
-      /* -----------------------------------------------------------------
-         6. LORE NAME, FULL RANDOMIZER & SHEET RESET
-         ----------------------------------------------------------------- */
       function pickRandomLoreName() {
         const raceObj = RACES.find(r => r.id === state.race) || RACES[0];
         const names = raceObj.sampleNames;
@@ -1840,9 +1801,6 @@
         }
       }
 
-      /* -----------------------------------------------------------------
-         7. EXPONENTIAL BACKOFF FETCH HELPER
-         ----------------------------------------------------------------- */
       async function fetchWithBackoff(url, options, maxRetries = 3) {
         let delay = 1000;
         for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -1863,18 +1821,16 @@
         throw new Error('Request failed after retries');
       }
 
-      /* -----------------------------------------------------------------
-         8. AI COMIC BIO FORGE (GEMINI API + RICH OFFLINE FALLBACK)
-         ----------------------------------------------------------------- */
       function buildRichOfflineComicBio(hero) {
         const firstWeaponWord = (hero.weapon || 'blade').split(/\s+/)[0];
-        const primarySkill = (hero.skills || 'heroic grit').split(',')[0].trim();
+        const styleSummary = (hero.skills || 'fearless frontline combat').trim();
+        const styleSnippet = styleSummary.charAt(0).toUpperCase() + styleSummary.slice(1);
         return {
           tagline: `The ${hero.race} ${hero.archetype} of Skyrim`,
           catchphrase: `"By the Nine, stand clear—${firstWeaponWord} is warmed up and ready!"`,
-          signatureMove: `${primarySkill} Sky-Breaker: leaps into the fray with a dramatic comic-panel strike that echoes across the hold.`,
+          signatureMove: `${styleSnippet} Gambit: turns their signature fighting style into a dramatic comic-panel finishing strike that echoes across the hold.`,
           quirk: `Always stops mid-adventure to inspect ancient runes—and never passes up a warm sweetroll.`,
-          backstory: `A ${hero.age.toLowerCase()} ${hero.race} with a ${hero.build.toLowerCase()} frame and ${hero.visualFeature || 'a fearless spirit'}, ${hero.name} stepped out of the snowstorms armed with ${hero.weapon}. Now they are determined to turn the tide of Skyrim's greatest adventure.`
+          backstory: `A ${hero.age.toLowerCase()} ${hero.race} with a ${hero.build.toLowerCase()} frame and ${hero.visualFeature || 'a fearless spirit'}, ${hero.name} fights as a ${styleSummary.toLowerCase()} armed with ${hero.weapon}. Now they are determined to turn the tide of Skyrim's greatest adventure.`
         };
       }
 
@@ -1902,15 +1858,15 @@
 - RPG Class Archetype: ${hero.archetype}
 - Signature Weapon: ${hero.weapon}
 - Armor Set: ${hero.armor}
-- Top 3 Skills: ${hero.skills}
+- Preferred Fighting Style: ${hero.skills}
 - Distinctive Visual Feature: ${hero.visualFeature}
 
 Return ONLY valid JSON with these exact keys:
 - "tagline": punchy graphic novel hero title / tagline (max 8 words)
 - "catchphrase": memorable 1-sentence battle cry or witty quote
-- "signatureMove": 1-sentence description of their signature comic-panel action move
+- "signatureMove": 1-sentence description of their signature comic-panel action move inspired by their Preferred Fighting Style
 - "quirk": 1-sentence fun party quirk
-- "backstory": 2-3 punchy sentences for their graphic novel backstory hook`;
+- "backstory": 2-3 punchy sentences for their graphic novel backstory hook reflecting their build, gear, and preferred fighting style`;
 
         const payload = {
           contents: [{ parts: [{ text: promptText }] }],
@@ -1964,8 +1920,55 @@ Return ONLY valid JSON with these exact keys:
       }
 
       /* -----------------------------------------------------------------
-         9. FULL-BODY GRAPHIC NOVEL PORTRAIT GENERATOR
+         9. FULL-BODY GRAPHIC NOVEL PORTRAIT GENERATOR (SHARED HELPER)
          ----------------------------------------------------------------- */
+      async function requestPortraitImage(hero) {
+        const raceObj = RACES.find(r => r.id === hero.race) || RACES[0];
+        const archObj = ARCHETYPES.find(a => a.id === hero.archetype) || ARCHETYPES[0];
+        const buildSpec = BUILD_SILHOUETTES[hero.build] || BUILD_SILHOUETTES['Athletic & Agile'];
+
+        const prompt = `COMPOSITION & FRAMING (critical): a wide, full-body graphic novel establishing splash shot taken from a distant camera angle. The ENTIRE standing character is completely visible from the top of the head all the way down to the soles of both boots standing firmly on the ground, with both feet fully in frame and clear breathing room above the head and below the boots. The standing character occupies roughly ${buildSpec.frameRatio} and is centered. This is NOT a close-up, NOT a bust, and never cropped at the chest, waist, or knees.
+Character Identity & Build Proportions: ${hero.gender}, ${hero.age} ${raceObj.visualPrompt} with a ${hero.build} build—specifically ${buildSpec.anatomy}.
+RPG Class & Pose: ${archObj.name} in a ${archObj.posePrompt}, full-body standing pose with legs and boots clearly visible.
+Armor Set & Weapon: Wearing ${hero.armor} from head to toe including boots, wielding ${hero.weapon}.
+Distinctive Visual Feature (integrated naturally on the full figure without zooming in): ${hero.visualFeature || 'weathered Nordic traveler cloak'}.
+Atmospheric Skyrim Background & Surroundings: Set inside a rich, evocative Skyrim environment—snow-dusted ancient Nordic stone ruins, dragon-carved pillars, rugged pine-covered mountain crags, drifting valley mist, flickering torchlight or frost-lit stones, and distant snowy peaks under a dramatic twilight sky, with natural depth of field and rim lighting so the full-body hero stands out boldly against the scenic surroundings.
+Art Style: Gritty dark-fantasy graphic novel and comic book splash art inspired by Elder Scrolls Skyrim, bold hand-inked linework, textured brushwork, and a weathered parchment, iron, and muted gold palette. No text, no speech bubbles, no borders, no watermarks.`;
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [{ text: prompt }]
+          }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: '9:16' }
+          }
+        };
+
+        const resp = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+          throw new Error(`Portrait API error ${resp.status}`);
+        }
+
+        const result = await resp.json();
+        const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!imgPart || !imgPart.inlineData?.data) {
+          throw new Error('No image returned');
+        }
+
+        const mime = imgPart.inlineData.mimeType || 'image/png';
+        return `data:${mime};base64,${imgPart.inlineData.data}`;
+      }
+
       async function generateFullBodyPortrait() {
         const btn = document.getElementById('generatePortraitBtn');
         const label = document.getElementById('generatePortraitBtnLabel');
@@ -1973,8 +1976,6 @@ Return ONLY valid JSON with these exact keys:
         const statusText = document.getElementById('forgeStatusText');
 
         const hero = collectFormHeroData();
-        const raceObj = RACES.find(r => r.id === hero.race) || RACES[0];
-        const archObj = ARCHETYPES.find(a => a.id === hero.archetype) || ARCHETYPES[0];
 
         const statusSteps = [
           'Sketching full-body proportions in charcoal...',
@@ -1993,46 +1994,8 @@ Return ONLY valid JSON with these exact keys:
         label.textContent = 'Generating Full-Body Portrait...';
         overlay.classList.remove('hidden');
 
-        const prompt = `FRAMING (most important): a wide, full-length character turnaround-style shot, as if the camera is standing far back. The ENTIRE standing character is visible from the top of the head all the way down to the soles of both boots, with both feet fully in frame and clear empty space above the head and below the feet. The character fills roughly 75% of the frame height and is centered. This is NOT a portrait, NOT a bust, NOT a close-up, and NOT cropped at the chest, waist or knees.
-Character Identity: ${hero.gender}, ${hero.age} ${raceObj.visualPrompt} with a ${hero.build} build.
-RPG Class & Pose: ${archObj.name} in a ${archObj.posePrompt}, shown in a full-body standing pose with legs and boots visible, standing on rugged Skyrim stone and snow.
-Armor Set & Weapon: Wearing ${hero.armor} (shown head to toe, including boots), wielding ${hero.weapon}.
-Distinctive Visual Feature (a small detail on the full figure, do not zoom in on it): ${hero.visualFeature || 'weathered Nordic traveler cloak'}.
-Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired by Elder Scrolls Skyrim, bold hand-inked linework, weathered parchment and muted iron-and-gold tones with dramatic rim lighting, misty Nordic mountain ruins in the background. No text, no speech bubbles, no watermarks.`;
-
-        const apiKey = '';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
-
-        const payload = {
-          contents: [{
-            role: 'user',
-            parts: [{ text: prompt }]
-          }],
-          generationConfig: {
-            responseModalities: ['IMAGE'],
-            imageConfig: { aspectRatio: '9:16' }
-          }
-        };
-
         try {
-          const resp = await fetchWithBackoff(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (!resp.ok) {
-            throw new Error(`Portrait API error ${resp.status}`);
-          }
-
-          const result = await resp.json();
-          const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-          if (!imgPart || !imgPart.inlineData?.data) {
-            throw new Error('No image returned');
-          }
-
-          const mime = imgPart.inlineData.mimeType || 'image/png';
-          const dataUrl = `data:${mime};base64,${imgPart.inlineData.data}`;
+          const dataUrl = await requestPortraitImage(hero);
           updatePortraitDisplay(dataUrl);
           showToast('Full-body graphic novel portrait generated!');
         } catch (err) {
@@ -2059,9 +2022,6 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
         document.body.removeChild(link);
       }
 
-      /* -----------------------------------------------------------------
-         10. SAVE TO CAST & SIDE-BY-SIDE GRAPHIC NOVEL CAST MANAGER
-         ----------------------------------------------------------------- */
       function collectFormHeroData() {
         return {
           name: document.getElementById('charNameInput').value.trim(),
@@ -2072,7 +2032,7 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
           archetype: state.archetype,
           weapon: document.getElementById('charWeaponInput').value.trim() || 'Forged Steel Blade',
           armor: document.getElementById('charArmorInput').value.trim() || 'Nordic Traveler Armor',
-          skills: document.getElementById('charSkillsInput').value.trim() || 'Combat, Survival, Lore',
+          skills: document.getElementById('charSkillsInput').value.trim() || 'Adaptable frontline blade-and-shield fighter',
           visualFeature: document.getElementById('charVisualFeatureInput').value.trim(),
           tagline: document.getElementById('bioTaglineInput').value.trim(),
           catchphrase: document.getElementById('bioCatchphraseInput').value.trim(),
@@ -2118,7 +2078,21 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
       function renderCastGrid() {
         const grid = document.getElementById('castComparisonGrid');
         const emptyState = document.getElementById('castEmptyState');
+        const missingBtn = document.getElementById('generateMissingPortraitsBtn');
         if (!grid || !emptyState) return;
+
+        const missingCount = state.cast.filter(h => !h.portraitDataUrl).length;
+        if (missingBtn) {
+          if (missingCount > 0) {
+            missingBtn.classList.remove('hidden');
+            missingBtn.disabled = state.isBatchGeneratingCast;
+            missingBtn.textContent = state.isBatchGeneratingCast
+              ? 'Generating Cast Portraits...'
+              : `Generate Missing Portraits (${missingCount})`;
+          } else {
+            missingBtn.classList.add('hidden');
+          }
+        }
 
         if (state.cast.length === 0) {
           grid.innerHTML = '';
@@ -2129,6 +2103,7 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
         emptyState.classList.add('hidden');
         grid.innerHTML = state.cast.map((hero, idx) => {
           const profileLine = [hero.gender, hero.build, hero.age].filter(Boolean).join(' • ');
+          const isGenerating = Boolean(state.generatingCastIds[hero.id]);
           return `
             <article class="weathered-parchment riveted cast-card">
               <div>
@@ -2152,6 +2127,18 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
                          <span class="font-display" style="font-size:0.76rem; letter-spacing:0.06em;">Full-Body Portrait Pending</span>
                        </div>`
                   }
+                  ${isGenerating
+                    ? `<div class="portrait-overlay-loading" style="z-index:5;">
+                         <div class="spinner-ring"></div>
+                         <div class="font-display" style="font-size:0.85rem; font-weight:800; color:var(--gold-bright); margin-bottom:0.25rem;">
+                           Sketching portrait...
+                         </div>
+                         <div style="font-size:0.78rem; color:#d4c8b2;">
+                           Inking ${escapeHtml(hero.name)}
+                         </div>
+                       </div>`
+                    : ''
+                  }
                   <div class="cast-portrait-caption">
                     <h3 class="font-display" style="font-size:1.2rem; font-weight:900; color:var(--gold-bright); line-height:1.15;">
                       ${escapeHtml(hero.name)}
@@ -2170,7 +2157,7 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
                   <div>
                     <strong>Weapon:</strong> ${escapeHtml(hero.weapon)}<br/>
                     <strong>Armor Set:</strong> ${escapeHtml(hero.armor)}<br/>
-                    <strong>Top 3 Skills:</strong> ${escapeHtml(hero.skills)}
+                    <strong>Fighting Style:</strong> ${escapeHtml(hero.skills)}
                     ${hero.visualFeature ? `<br/><strong>Visual Feature:</strong> ${escapeHtml(hero.visualFeature)}` : ''}
                   </div>
 
@@ -2184,6 +2171,12 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
               </div>
 
               <div class="cast-card-footer no-print">
+                ${!hero.portraitDataUrl
+                  ? `<button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-gen-portrait-id="${escapeHtml(hero.id)}" ${isGenerating ? 'disabled' : ''}>
+                       ${isGenerating ? 'Sketching Portrait...' : 'Generate Portrait'}
+                     </button>`
+                  : ''
+                }
                 <button type="button" class="btn btn-iron btn-sm" style="flex:1;" data-edit-id="${escapeHtml(hero.id)}">
                   Load to Forge
                 </button>
@@ -2198,6 +2191,9 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
           `;
         }).join('');
 
+        grid.querySelectorAll('[data-gen-portrait-id]').forEach(btn => {
+          btn.addEventListener('click', () => generateCastHeroPortrait(btn.getAttribute('data-gen-portrait-id'), true));
+        });
         grid.querySelectorAll('[data-edit-id]').forEach(btn => {
           btn.addEventListener('click', () => loadHeroIntoForge(btn.getAttribute('data-edit-id')));
         });
@@ -2207,6 +2203,54 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
         grid.querySelectorAll('[data-del-id]').forEach(btn => {
           btn.addEventListener('click', () => deleteCastHero(btn.getAttribute('data-del-id')));
         });
+      }
+
+      async function generateCastHeroPortrait(heroId, notifyOnComplete = false) {
+        const hero = state.cast.find(h => h.id === heroId);
+        if (!hero || state.generatingCastIds[heroId]) return;
+
+        state.generatingCastIds[heroId] = true;
+        renderCastGrid();
+
+        try {
+          const dataUrl = await requestPortraitImage(hero);
+          const idx = state.cast.findIndex(h => h.id === heroId);
+          if (idx !== -1) {
+            state.cast[idx].portraitDataUrl = dataUrl;
+            if (state.editingId === heroId) {
+              updatePortraitDisplay(dataUrl);
+            }
+            saveCastToStorage();
+            if (notifyOnComplete) {
+              showToast(`Generated full-body portrait for ${hero.name}!`);
+            }
+          }
+        } catch (err) {
+          console.error(`Failed to generate portrait for ${hero.name}:`, err);
+          if (notifyOnComplete) {
+            showToast(`Could not generate portrait for ${hero.name}—try again.`);
+          }
+        } finally {
+          delete state.generatingCastIds[heroId];
+          renderCastGrid();
+        }
+      }
+
+      async function generatePortraitsForHeroes(heroIds) {
+        if (state.isBatchGeneratingCast || !heroIds.length) return;
+        state.isBatchGeneratingCast = true;
+        renderCastGrid();
+
+        for (const id of heroIds) {
+          const stillExists = state.cast.some(h => h.id === id && !h.portraitDataUrl);
+          if (stillExists) {
+            await generateCastHeroPortrait(id, false);
+          }
+        }
+
+        state.isBatchGeneratingCast = false;
+        renderCastGrid();
+        showToast('Finished generating cast portraits!');
       }
 
       function loadHeroIntoForge(heroId) {
@@ -2284,7 +2328,7 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
             archetype: 'Dragonborn Vanguard',
             weapon: 'Skyforge Steel Greatsword & Rune Shield',
             armor: 'Fur-Trimmed Nordic Iron Plate Armor',
-            skills: 'Heavy Armor, Two-Handed, Block',
+            skills: 'Relentless shield-and-greatsword frontline brawler who holds the line',
             visualFeature: 'Glowing frost-blue rune scar over left eye',
             tagline: 'The Frost-Blade of High Hrothgar',
             catchphrase: 'Frost and iron—let us see what the mountain throws at us next!',
@@ -2297,13 +2341,13 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
             id: 'sample_2_' + (stamp + 1),
             name: "J'zargo Moon-Claw",
             gender: 'Male',
-            build: 'Lean & Wiry',
+            build: 'Short & Scrawny',
             age: 'Young Adventurer / Teen',
             race: 'Khajiit',
             archetype: 'Elemental Archmage',
             weapon: 'Dragon-Carved Arcane Staff & Spark Scrolls',
             armor: 'Layered Winterhold Archmage Robes & Satchels',
-            skills: 'Destruction, Alteration, Enchanting',
+            skills: 'Long-range elemental artillery caster unleashing sweeping frost and lightning blasts',
             visualFeature: 'Glowing soul-gem lantern hanging from belt',
             tagline: 'The Most Ambitious Mage in Winterhold',
             catchphrase: "J'zargo meant to do that—mostly!",
@@ -2322,7 +2366,7 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
             archetype: 'Nightingale Shadow',
             weapon: 'Ebony Recurve Bow & Twin Elven Daggers',
             armor: 'Hooded Dark Leather & Shadow-Cloak Armor',
-            skills: 'Archery, Sneak, Light Armor',
+            skills: 'Silent rooftop sniper and shadow-ambusher who strikes before being seen',
             visualFeature: "Tattered crimson Jarl's cloak",
             tagline: 'The Phantom Archer of Riften',
             catchphrase: 'You heard the wind—not my footsteps.',
@@ -2336,7 +2380,8 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
         state.cast = state.cast.concat(samples);
         saveCastToStorage();
         renderCastGrid();
-        showToast('Loaded 3 sample Skyrim heroes into your cast!');
+        showToast('Loaded 3 sample Skyrim heroes—sketching their full-body portraits now...');
+        generatePortraitsForHeroes(samples.map(s => s.id));
       }
 
       function exportCastJson() {
@@ -2372,9 +2417,6 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
         event.target.value = '';
       }
 
-      /* -----------------------------------------------------------------
-         11. INITIALIZATION & EVENT WIRING
-         ----------------------------------------------------------------- */
       document.addEventListener('DOMContentLoaded', function () {
         try {
           populateSelect('charWeaponInput', WEAPON_OPTIONS);
@@ -2385,19 +2427,21 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
           selectArchetype('Dragonborn Vanguard', false);
           document.getElementById('charVisualFeatureInput').value = 'Glowing frost-blue rune scar over left eye';
 
-          // Primary navigation
           document.getElementById('navForgeBtn').addEventListener('click', () => switchView('forge'));
           document.getElementById('navCastBtn').addEventListener('click', () => switchView('cast'));
           document.getElementById('backToForgeBtn').addEventListener('click', () => switchView('forge'));
           document.getElementById('emptyForgeBtn').addEventListener('click', () => switchView('forge'));
 
-          // Quick header & cast toolbar actions
           document.getElementById('headerSampleCastBtn').addEventListener('click', () => {
-            loadSampleCast();
             switchView('cast');
+            loadSampleCast();
           });
           document.getElementById('loadSampleCastBtn').addEventListener('click', loadSampleCast);
           document.getElementById('emptySampleBtn').addEventListener('click', loadSampleCast);
+          document.getElementById('generateMissingPortraitsBtn').addEventListener('click', () => {
+            const missingIds = state.cast.filter(h => !h.portraitDataUrl).map(h => h.id);
+            generatePortraitsForHeroes(missingIds);
+          });
 
           document.getElementById('headerPrintCastBtn').addEventListener('click', () => {
             switchView('cast');
@@ -2414,12 +2458,10 @@ Art Style: Gritty dark-fantasy graphic novel and comic book concept art inspired
           });
           document.getElementById('importCastJsonInput').addEventListener('change', importCastJson);
 
-          // Forge sheet controls
           document.getElementById('randomLoreNameBtn').addEventListener('click', pickRandomLoreName);
           document.getElementById('randomizeAllBtn').addEventListener('click', randomizeHero);
           document.getElementById('resetSheetBtn').addEventListener('click', resetSheet);
 
-          // AI Comic Bio, Portrait Studio & Save to Cast
           document.getElementById('forgeComicBioBtn').addEventListener('click', forgeComicBio);
           document.getElementById('generatePortraitBtn').addEventListener('click', generateFullBodyPortrait);
           document.getElementById('downloadPortraitBtn').addEventListener('click', downloadPortraitPng);
